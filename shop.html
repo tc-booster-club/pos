@@ -1518,22 +1518,22 @@
   }
 
   function recordSilentPublicVisitOnce() {
-    if (isBrowserMarkedAdmin()) return;
     try {
-      if (sessionStorage.getItem(SESSION_VISIT_KEY) === "1") return;
-      sessionStorage.setItem(SESSION_VISIT_KEY, "1");
-    } catch (e) {}
+      if (isBrowserMarkedAdmin()) return;
+      try {
+        if (sessionStorage.getItem(SESSION_VISIT_KEY) === "1") return;
+        sessionStorage.setItem(SESSION_VISIT_KEY, "1");
+      } catch (e) {}
 
-    fetch(D1_API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action: "recordShopVisit",
-        dayKey: getLocalDayKey()
-      })
-    }).catch(function() {
-      // Silent ignore so public visitors never see errors
-    });
+      fetch(D1_API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "recordShopVisit",
+          dayKey: getLocalDayKey()
+        })
+      }).catch(function() {});
+    } catch (err) {}
   }
 
   // 2. PUBLIC BREEZEWAY POP-UP EMAIL SUBSCRIBE / UNSUBSCRIBE
@@ -1794,7 +1794,7 @@
             (nm ? (' <span style="color:var(--hippo-gold); font-weight:700;">(' + escapeHtml(nm) + ')</span>') : '') +
             (dt ? (' <span style="color:var(--text-muted); font-size:0.68rem;">&bull; ' + escapeHtml(dt) + '</span>') : '') +
           '</div>' +
-          '<button type="button" class="btn-sub-remove" data-email="' + escapeHtml(em) + '" onclick="removeSubscriberFromAdmin(this.getAttribute('data-email'))">Remove</button>' +
+          '<button type="button" class="btn-sub-remove" data-email="' + escapeHtml(em) + '" onclick="removeSubscriberFromAdmin(this)">Remove</button>' +
         '</div>';
     });
     listEl.innerHTML = html;
@@ -1851,8 +1851,10 @@
       });
   }
 
-  function removeSubscriberFromAdmin(emailToRemove) {
-    const emailVal = String(emailToRemove || "").trim();
+  function removeSubscriberFromAdmin(btnOrEmail) {
+    const emailVal = (btnOrEmail && typeof btnOrEmail.getAttribute === "function")
+      ? String(btnOrEmail.getAttribute("data-email") || "").trim()
+      : String(btnOrEmail || "").trim();
     const pin = getActiveAdminPinInput();
     if (!emailVal || !pin) {
       setAdminStatusMsg("Admin PIN required to remove a subscriber.", true);
@@ -2053,18 +2055,25 @@
         }
 
         const subjectTitle = scheduleObj.heading || "USTRANSCOM Booster Club - Upcoming Breezeway Pop-Up!";
-        const emailBody =
-          "Teammates,\r\n\r\n" +
-          "The USTRANSCOM Booster Club will be set up in the Breezeway!\r\n\r\n" +
-          "WHEN & WHERE:\r\n" +
-          scheduleObj.datesText + "\r\n\r\n" +
-          "WALK-UP DESK PICKUP:\r\n" +
-          "Building 1900E, Room 290 (MSgt Jacob Dunn - In the back with the courier flags)\r\n\r\n" +
-          "BROWSE LIVE MERCHANDISE STOCK & PHOTOS:\r\n" +
-          PUBLIC_SHOP_URL + "\r\n\r\n" +
-          "(Coins, OCP & Color Patches - 2 for $15 Mix & Match, Lanyards, Stickers & Badge Reels! Cash & Zeffy Card / Apple Pay / Google Pay accepted.)\r\n\r\n" +
-          "---\r\n" +
-          "To unsubscribe from Breezeway Pop-Up alerts at any time, visit " + PUBLIC_SHOP_URL + " and click Unsubscribe under the Breezeway banner.";
+        const emailBody = [
+          "Teammates,",
+          "",
+          "The USTRANSCOM Booster Club will be set up in the Breezeway!",
+          "",
+          "WHEN & WHERE:",
+          scheduleObj.datesText,
+          "",
+          "WALK-UP DESK PICKUP:",
+          "Building 1900E, Room 290 (MSgt Jacob Dunn - In the back with the courier flags)",
+          "",
+          "BROWSE LIVE MERCHANDISE STOCK & PHOTOS:",
+          PUBLIC_SHOP_URL,
+          "",
+          "(Coins, OCP & Color Patches - 2 for $15 Mix & Match, Lanyards, Stickers & Badge Reels! Cash & Zeffy Card / Apple Pay / Google Pay accepted.)",
+          "",
+          "---",
+          "To unsubscribe from Breezeway Pop-Up alerts at any time, visit " + PUBLIC_SHOP_URL + " and click Unsubscribe under the Breezeway banner."
+        ].join("\r\n");
 
         const bccParam = emails.join(",");
         let mailtoHref = "mailto:?bcc=" + encodeURIComponent(bccParam) +
