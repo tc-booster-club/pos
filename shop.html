@@ -278,6 +278,295 @@
       color: #fef3c7;
     }
 
+    /* BREEZEWAY POP-UP EMAIL ALERT SIGN-UP BAR */
+    .bw-signup-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(248, 209, 99, 0.35);
+    }
+    .bw-signup-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .bw-signup-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--hippo-gold);
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .btn-link-subtle {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 0;
+    }
+    .btn-link-subtle:hover {
+      color: var(--hippo-gold);
+    }
+    .bw-signup-row {
+      display: grid;
+      grid-template-columns: 0.85fr 1.25fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .bw-unsub-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px;
+      align-items: center;
+    }
+    .bw-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid #579ecf;
+      background: #061326;
+      color: var(--seal-ivory);
+      font-size: 0.79rem;
+      font-weight: 600;
+    }
+    .bw-input:focus {
+      outline: none;
+      border-color: var(--hippo-gold);
+    }
+    .btn-notify-me {
+      background: var(--hippo-gold);
+      color: #061326;
+      border: none;
+      border-radius: 7px;
+      padding: 7px 12px;
+      font-size: 0.77rem;
+      font-weight: 900;
+      white-space: nowrap;
+      transition: filter 0.15s ease;
+    }
+    .btn-notify-me:hover {
+      filter: brightness(1.07);
+    }
+    .btn-notify-me:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-unsub-go {
+      background: #450a0a;
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 7px;
+      padding: 7px 11px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .btn-unsub-go:hover {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+    .bw-signup-feedback {
+      font-size: 0.74rem;
+      font-weight: 800;
+      min-height: 16px;
+      margin-top: 5px;
+      color: var(--emerald-soft);
+    }
+    .bw-signup-feedback.err {
+      color: #fca5a5;
+    }
+
+    /* ADMIN MODAL DASHBOARD & BROADCAST CONTROLS */
+    .admin-pin-bar {
+      background: #061326;
+      border: 1px solid #25548a;
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 14px;
+    }
+    .admin-pin-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-unlock-stats {
+      background: var(--cmd-blue);
+      color: var(--seal-ivory);
+      border: 1px solid var(--globe-azure);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .btn-unlock-stats:hover {
+      background: #0369a1;
+      border-color: var(--hippo-gold);
+    }
+    .admin-stats-panel {
+      background: #061326;
+      border: 1.5px solid rgba(87, 158, 207, 0.65);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-kpi-card {
+      background: var(--card-bg);
+      border: 1px solid #1e4e82;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .stat-kpi-val {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--hippo-gold);
+      line-height: 1.2;
+    }
+    .stat-kpi-lbl {
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .sub-roster-toggle-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid #17365e;
+    }
+    .sub-roster-list {
+      margin-top: 8px;
+      max-height: 165px;
+      overflow-y: auto;
+      border: 1px solid #1e4e82;
+      border-radius: 8px;
+      background: #081933;
+      padding: 6px;
+      display: none;
+    }
+    .sub-roster-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 7px;
+      border-bottom: 1px solid rgba(37, 84, 138, 0.45);
+      font-size: 0.76rem;
+    }
+    .sub-roster-item:last-child {
+      border-bottom: none;
+    }
+    .btn-sub-remove {
+      background: #450a0a;
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 5px;
+      padding: 3px 8px;
+      font-size: 0.69rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .btn-sub-remove:hover {
+      background: #7f1d1d;
+      color: #ffffff;
+    }
+    .broadcast-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #1e4e82;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mode-card {
+      background: #061326;
+      border: 1px solid #25548a;
+      border-radius: 9px;
+      padding: 10px 12px;
+    }
+    .mode-card-title {
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--hippo-gold);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mode-card-desc {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+    }
+    .btn-mode-outlook {
+      background: var(--cmd-blue);
+      color: var(--seal-ivory);
+      border: 1px solid var(--globe-azure);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+    .btn-mode-outlook:hover {
+      background: #0369a1;
+      border-color: var(--hippo-gold);
+    }
+    .btn-mode-copy {
+      background: #0f2d54;
+      color: var(--seal-ivory);
+      border: 1px solid var(--globe-azure);
+      border-radius: 7px;
+      padding: 8px 11px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .btn-mode-copy:hover {
+      border-color: var(--hippo-gold);
+    }
+    .btn-mode-brevo {
+      background: #d97706;
+      color: #061326;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 13px;
+      font-size: 0.79rem;
+      font-weight: 900;
+    }
+    .btn-mode-brevo:hover {
+      background: #f59e0b;
+    }
+    .brevo-tip-box {
+      display: none;
+      margin-top: 8px;
+      background: #2b1908;
+      border: 1px solid var(--hippo-gold);
+      border-radius: 7px;
+      padding: 7px 10px;
+      font-size: 0.73rem;
+      color: #fef3c7;
+      line-height: 1.4;
+    }
+
     /* POC LIST */
     .poc-stack {
       display: flex;
@@ -671,6 +960,12 @@
       .hero-center h1 {
         font-size: 1.55rem;
       }
+      .bw-signup-row {
+        grid-template-columns: 1fr;
+      }
+      .stats-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
   </style>
 </head>
@@ -730,6 +1025,34 @@
         <div class="bw-body" id="breezewayDatesText">
           Pop-up table dates in the Breezeway are posted here as schedule permits. Stop by Bldg 1900E, Rm 290 or reach out to a POC!
         </div>
+
+        <!-- PUBLIC BREEZEWAY POP-UP EMAIL ALERTS SIGN-UP BAR -->
+        <div class="bw-signup-box">
+          <div id="bwSubscribeView">
+            <div class="bw-signup-head">
+              <span class="bw-signup-title">&#128276; Get Breezeway Pop-Up Email Alerts</span>
+              <button type="button" class="btn-link-subtle" onclick="togglePopUpUnsubscribeView(true)">Unsubscribe</button>
+            </div>
+            <div class="bw-signup-row">
+              <input type="text" id="popUpSubName" class="bw-input" placeholder="Name / Rank (Optional)" maxlength="80" autocomplete="name" aria-label="Name or Rank Optional">
+              <input type="email" id="popUpSubEmail" class="bw-input" placeholder="Work or Personal Email" maxlength="120" autocomplete="email" aria-label="Email Address for Pop-Up Alerts" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPopUpSubscribe();}">
+              <button type="button" class="btn-notify-me" id="btnPopUpNotify" onclick="submitPopUpSubscribe()">Notify Me</button>
+            </div>
+          </div>
+
+          <div id="bwUnsubscribeView" style="display:none;">
+            <div class="bw-signup-head">
+              <span class="bw-signup-title">&#9993; Unsubscribe from Pop-Up Alerts</span>
+              <button type="button" class="btn-link-subtle" onclick="togglePopUpUnsubscribeView(false)">Back to Sign-Up</button>
+            </div>
+            <div class="bw-unsub-row">
+              <input type="email" id="popUpUnsubEmail" class="bw-input" placeholder="Enter subscribed email to remove" maxlength="120" autocomplete="email" aria-label="Email to Unsubscribe" onkeydown="if(event.key==='Enter'){event.preventDefault();submitPopUpUnsubscribe();}">
+              <button type="button" class="btn-unsub-go" id="btnPopUpUnsub" onclick="submitPopUpUnsubscribe()">Remove Email</button>
+            </div>
+          </div>
+
+          <div id="bwSignupFeedback" class="bw-signup-feedback" role="status" aria-live="polite"></div>
+        </div>
       </div>
     </div>
 
@@ -783,7 +1106,7 @@
     <strong>USTRANSCOM Booster Club</strong> &bull; Private Organization Merchandise Showcase. Not a part of the Department of War or any of its components.
   </div>
   <div>
-    <button type="button" class="btn-footer-admin" onclick="openAdminScheduleModal()">&#9881; Admin: Edit Breezeway Dates</button>
+    <button type="button" class="btn-footer-admin" onclick="openAdminScheduleModal()">&#9881; Booster Admin: Dates &amp; Pop-Up Alerts</button>
   </div>
 </footer>
 
@@ -801,15 +1124,62 @@
   </div>
 </div>
 
-<!-- ADMIN BREEZEWAY SCHEDULE UPDATER MODAL (SAVES TO CLOUDFLARE D1 WITH ADMIN_PIN) -->
+<!-- ADMIN BREEZEWAY SCHEDULE, TRAFFIC STATS & POP-UP BROADCAST MODAL (SAVES TO CLOUDFLARE D1 WITH ADMIN_PIN) -->
 <div class="modal-backdrop" id="adminScheduleModal" onclick="if(event.target===this)closeAdminScheduleModal();">
-  <div class="modal-card">
+  <div class="modal-card" style="max-width:620px;">
     <div class="modal-hdr">
-      <h3>&#128197; Update Breezeway Pop-Up Dates</h3>
-      <button type="button" class="btn-close" onclick="closeAdminScheduleModal()">Cancel</button>
+      <h3>&#9881; Booster Admin: Traffic, Subscribers &amp; Pop-Up Dates</h3>
+      <button type="button" class="btn-close" onclick="closeAdminScheduleModal()">Close &times;</button>
     </div>
-    <p style="margin:0 0 12px 0; font-size:0.83rem; color:var(--text-sub);">
-      Post or clear your upcoming Breezeway setup hours below. Saving updates this banner live across all devices via Cloudflare D1 without touching your POS inventory or sales.
+
+    <!-- STEP 1: ADMIN PIN UNLOCK FOR PRIVATE STATS & ACTIONS -->
+    <div class="admin-pin-bar">
+      <label for="adminPinField" style="display:block; font-size:0.73rem; font-weight:900; text-transform:uppercase; color:var(--hippo-gold); margin-bottom:5px;">
+        Booster Club POS Admin PIN (Unlocks Private Stats &amp; Saving)
+      </label>
+      <div class="admin-pin-row">
+        <input type="password" id="adminPinField" style="width:100%; padding:9px 11px; border:1.5px solid #25548a; border-radius:8px; font-size:0.9rem; font-weight:700; color:var(--seal-ivory); background:#091930;" placeholder="Enter POS Admin PIN" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();unlockShopAdminDashboard();}">
+        <button type="button" class="btn-unlock-stats" id="btnUnlockAdminStats" onclick="unlockShopAdminDashboard()">&#128275; Unlock Stats</button>
+      </div>
+    </div>
+
+    <!-- PRIVATE TRAFFIC & SUBSCRIBER DASHBOARD (HIDDEN UNTIL UNLOCKED) -->
+    <div class="admin-stats-panel" id="adminStatsPanel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:0.74rem; font-weight:900; text-transform:uppercase; color:var(--emerald-soft);">&#128202; Private Shop Traffic &amp; Alert Roster (Admin-Only)</span>
+        <button type="button" class="btn-link-subtle" onclick="unlockShopAdminDashboard()">&#128260; Refresh Stats</button>
+      </div>
+
+      <div class="stats-kpi-grid">
+        <div class="stat-kpi-card">
+          <div class="stat-kpi-val" id="statTodayVisits">&mdash;</div>
+          <div class="stat-kpi-lbl">Today&#39;s Visits</div>
+        </div>
+        <div class="stat-kpi-card">
+          <div class="stat-kpi-val" id="statLast7Visits">&mdash;</div>
+          <div class="stat-kpi-lbl">Last 7 Days</div>
+        </div>
+        <div class="stat-kpi-card">
+          <div class="stat-kpi-val" id="statAllTimeVisits">&mdash;</div>
+          <div class="stat-kpi-lbl">All-Time Visits</div>
+        </div>
+        <div class="stat-kpi-card">
+          <div class="stat-kpi-val" id="statSubCount">&mdash;</div>
+          <div class="stat-kpi-lbl" id="statSubLabel">Active Subscribers</div>
+        </div>
+      </div>
+
+      <div class="sub-roster-toggle-bar">
+        <span style="font-size:0.75rem; color:var(--text-sub); font-weight:700;" id="adminSubSummaryLine">0 subscribers on alert list</span>
+        <button type="button" class="btn-link-subtle" id="btnToggleRosterList" onclick="toggleAdminSubscriberList()">Show Subscriber Roster &#9662;</button>
+      </div>
+
+      <div class="sub-roster-list" id="adminSubscriberList"></div>
+    </div>
+
+    <!-- BREEZEWAY BANNER EDITOR -->
+    <p style="margin:0 0 10px 0; font-size:0.8rem; color:var(--text-sub);">
+      Post or clear upcoming Breezeway pop-up hours below. Updates go live on <code style="color:var(--hippo-gold);">shop.html</code> via Cloudflare D1 without touching POS inventory or sales.
     </p>
     <div class="form-field">
       <label for="adminBreezewayTitleInput">Banner Heading (Optional)</label>
@@ -819,14 +1189,46 @@
       <label for="adminBreezewayTextInput">Breezeway Dates &amp; Hours</label>
       <textarea id="adminBreezewayTextInput" rows="3" placeholder="e.g., Thursday, 4 Dec from 1100 - 1300 in the Main Breezeway! (Leave blank to show default message)"></textarea>
     </div>
-    <div class="form-field">
-      <label for="adminPinField">Booster Club Admin PIN</label>
-      <input type="password" id="adminPinField" placeholder="Enter your POS Admin PIN" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();saveBreezewayDatesToD1();}">
-    </div>
+
     <div id="adminSaveErr" style="color:#fca5a5; font-size:0.8rem; font-weight:800; min-height:18px; margin-bottom:8px;"></div>
+
     <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
       <button type="button" class="btn-close" style="background:#450a0a; color:#fca5a5;" onclick="clearBreezewayDatesField()">Clear Dates</button>
       <button type="button" class="btn-save" id="adminSaveBtn" onclick="saveBreezewayDatesToD1()">Save Live to Page</button>
+    </div>
+
+    <!-- POP-UP EMAIL BROADCAST MODES (MODE B + MODE A) -->
+    <div class="broadcast-box">
+      <!-- MODE B: OUTLOOK / MAIL CLIENT BCC DRAFT (ZERO SETUP) -->
+      <div class="mode-card">
+        <div class="mode-card-title">
+          <span>&#9993; Mode B: Outlook BCC Draft (Works Immediately &mdash; Zero Setup)</span>
+        </div>
+        <div class="mode-card-desc">
+          Saves your Breezeway dates live to D1, copies subscriber emails to your clipboard as backup, and opens a pre-filled Outlook email draft with all subscribers in BCC.
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-mode-outlook" id="btnModeBOutlook" onclick="saveAndOpenOutlookBccDraft()">Save &amp; Open Outlook BCC Draft</button>
+          <button type="button" class="btn-mode-copy" id="btnCopyBccOnly" onclick="copyAdminBccEmailsOnly()">Copy BCC Emails</button>
+        </div>
+      </div>
+
+      <!-- MODE A: 1-CLICK CLOUDFLARE + BREVO AUTO-SEND -->
+      <div class="mode-card">
+        <div class="mode-card-title">
+          <span>&#9889; Mode A: 1-Click Cloud Auto-Send (Brevo 1-to-1 Blast)</span>
+          <span id="brevoStatusBadge" style="font-size:0.68rem; color:var(--text-muted); font-weight:800;"></span>
+        </div>
+        <div class="mode-card-desc">
+          Saves Breezeway dates live to D1 and automatically emails each subscriber individually from Cloudflare.
+        </div>
+        <div>
+          <button type="button" class="btn-mode-brevo" id="btnModeABrevo" onclick="saveAndBroadcastViaBrevo()">Save &amp; Auto-Email Subscribers</button>
+        </div>
+        <div class="brevo-tip-box" id="brevoSetupTipBox">
+          <strong>Cloudflare Brevo Secrets Needed:</strong> Dates were saved live! To enable 1-click auto-emailing, add <code style="color:var(--hippo-gold);">BREVO_API_KEY</code> and <code style="color:var(--hippo-gold);">ALERT_FROM_EMAIL</code> in Cloudflare Pages &rarr; Settings &rarr; Environment Variables, then redeploy. Until then, use <strong>Mode B (Outlook BCC)</strong> above!
+        </div>
+      </div>
     </div>
   </div>
 </div>
@@ -835,6 +1237,9 @@
   const D1_API_URL = "https://boosterclub-merch-app.pages.dev/api";
   const PATCH_DEAL_PRICE = 7.50;
   const AUTO_REFRESH_MS = 30000;
+  const PUBLIC_SHOP_URL = "https://tc-booster-club.github.io/pos/shop.html";
+  const SESSION_VISIT_KEY = "tc_booster_shop_visit_recorded_v1";
+  const ADMIN_BROWSER_FLAG_KEY = "tc_booster_shop_admin_browser_v1";
 
   const DEFAULT_BREEZEWAY_HEADING = "\u26FA Breezeway Pop-Up Table";
   const DEFAULT_BREEZEWAY_MESSAGE = "Pop-up table dates in the Breezeway are posted here as schedule permits. Stop by Bldg 1900E, Rm 290 or reach out to a POC!";
@@ -1088,13 +1493,215 @@
     document.getElementById("lightboxImg").src = "";
   }
 
-  // ADMIN BREEZEWAY SCHEDULE UPDATER (Updates pos_settings.breezewaySchedule in D1!)
+  // 1. SILENT EMPLOYEE-HIDDEN VISIT TRACKING (Fires once per session; skips Admin browsers; never displayed publicly)
+  function getLocalDayKey() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return y + "-" + m + "-" + d;
+  }
+
+  function isBrowserMarkedAdmin() {
+    try {
+      if (localStorage.getItem(ADMIN_BROWSER_FLAG_KEY) === "1") return true;
+    } catch (e) {}
+    try {
+      if (sessionStorage.getItem(ADMIN_BROWSER_FLAG_KEY) === "1") return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function markBrowserAsAdmin() {
+    try { localStorage.setItem(ADMIN_BROWSER_FLAG_KEY, "1"); } catch (e) {}
+    try { sessionStorage.setItem(ADMIN_BROWSER_FLAG_KEY, "1"); } catch (e) {}
+  }
+
+  function recordSilentPublicVisitOnce() {
+    if (isBrowserMarkedAdmin()) return;
+    try {
+      if (sessionStorage.getItem(SESSION_VISIT_KEY) === "1") return;
+      sessionStorage.setItem(SESSION_VISIT_KEY, "1");
+    } catch (e) {}
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "recordShopVisit",
+        dayKey: getLocalDayKey()
+      })
+    }).catch(function() {
+      // Silent ignore so public visitors never see errors
+    });
+  }
+
+  // 2. PUBLIC BREEZEWAY POP-UP EMAIL SUBSCRIBE / UNSUBSCRIBE
+  function setPopUpFeedback(msg, isError) {
+    const el = document.getElementById("bwSignupFeedback");
+    if (!el) return;
+    el.textContent = String(msg || "");
+    el.className = "bw-signup-feedback" + (isError ? " err" : "");
+  }
+
+  function togglePopUpUnsubscribeView(showUnsub) {
+    const subView = document.getElementById("bwSubscribeView");
+    const unsubView = document.getElementById("bwUnsubscribeView");
+    setPopUpFeedback("", false);
+    if (showUnsub) {
+      if (subView) subView.style.display = "none";
+      if (unsubView) unsubView.style.display = "block";
+      const subEmailVal = (document.getElementById("popUpSubEmail").value || "").trim();
+      const unsubInput = document.getElementById("popUpUnsubEmail");
+      if (subEmailVal && unsubInput && !unsubInput.value) {
+        unsubInput.value = subEmailVal;
+      }
+    } else {
+      if (unsubView) unsubView.style.display = "none";
+      if (subView) subView.style.display = "block";
+    }
+  }
+
+  function isValidEmailAddress(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+  }
+
+  function submitPopUpSubscribe() {
+    const nameEl = document.getElementById("popUpSubName");
+    const emailEl = document.getElementById("popUpSubEmail");
+    const btn = document.getElementById("btnPopUpNotify");
+    const nameVal = (nameEl ? nameEl.value : "").trim();
+    const emailVal = (emailEl ? emailEl.value : "").trim().toLowerCase();
+
+    if (!isValidEmailAddress(emailVal)) {
+      setPopUpFeedback("Please enter a valid email address.", true);
+      return;
+    }
+
+    setPopUpFeedback("", false);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+    }
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "subscribePopUp",
+        email: emailVal,
+        name: nameVal
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function() {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Notify Me";
+        }
+        if (nameEl) nameEl.value = "";
+        if (emailEl) emailEl.value = "";
+        setPopUpFeedback("\u2713 Subscribed! You will get an email when Breezeway pop-ups are posted.", false);
+        showToast("\u2713 Subscribed to Breezeway Pop-Up Alerts!");
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Notify Me";
+        }
+        setPopUpFeedback(err.message || "Could not subscribe right now. Please try again.", true);
+      });
+  }
+
+  function submitPopUpUnsubscribe() {
+    const emailEl = document.getElementById("popUpUnsubEmail");
+    const btn = document.getElementById("btnPopUpUnsub");
+    const emailVal = (emailEl ? emailEl.value : "").trim().toLowerCase();
+
+    if (!isValidEmailAddress(emailVal)) {
+      setPopUpFeedback("Please enter the email address you want to remove.", true);
+      return;
+    }
+
+    setPopUpFeedback("", false);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Removing...";
+    }
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "unsubscribePopUp",
+        email: emailVal
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function() {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Remove Email";
+        }
+        if (emailEl) emailEl.value = "";
+        togglePopUpUnsubscribeView(false);
+        setPopUpFeedback("\u2713 Unsubscribed " + emailVal + " from pop-up alerts.", false);
+        showToast("\u2713 Email Unsubscribed");
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Remove Email";
+        }
+        setPopUpFeedback(err.message || "Could not unsubscribe right now.", true);
+      });
+  }
+
+  // 3. UPGRADED PIN-PROTECTED ADMIN MODAL (Traffic Stats, Subscriber Roster, Save Dates, Mode B Outlook BCC, Mode A Brevo)
+  let unlockedAdminPin = "";
+  let cachedAdminSubscribers = [];
+  let isRosterExpanded = false;
+
+  function setAdminStatusMsg(msg, isError) {
+    const errEl = document.getElementById("adminSaveErr");
+    if (!errEl) return;
+    errEl.style.color = isError ? "#fca5a5" : "#6ee7b7";
+    errEl.textContent = String(msg || "");
+  }
+
+  function getActiveAdminPinInput() {
+    const typed = (document.getElementById("adminPinField").value || "").trim();
+    return typed || unlockedAdminPin;
+  }
+
   function openAdminScheduleModal() {
     const bw = (latestD1Settings && latestD1Settings.breezewaySchedule) ? latestD1Settings.breezewaySchedule : {};
     document.getElementById("adminBreezewayTitleInput").value = bw.heading || "";
     document.getElementById("adminBreezewayTextInput").value = bw.datesText || "";
-    document.getElementById("adminPinField").value = "";
-    document.getElementById("adminSaveErr").textContent = "";
+    document.getElementById("brevoSetupTipBox").style.display = "none";
+    setAdminStatusMsg("", true);
+
+    if (unlockedAdminPin) {
+      document.getElementById("adminPinField").value = unlockedAdminPin;
+      unlockShopAdminDashboard();
+    } else {
+      document.getElementById("adminPinField").value = "";
+      document.getElementById("adminStatsPanel").style.display = "none";
+    }
     document.getElementById("adminScheduleModal").style.display = "flex";
   }
 
@@ -1107,37 +1714,113 @@
     document.getElementById("adminBreezewayTextInput").value = "";
   }
 
-  function saveBreezewayDatesToD1() {
-    const heading = document.getElementById("adminBreezewayTitleInput").value.trim();
-    const datesText = document.getElementById("adminBreezewayTextInput").value.trim();
-    const pin = document.getElementById("adminPinField").value.trim();
-    const errEl = document.getElementById("adminSaveErr");
-    const btn = document.getElementById("adminSaveBtn");
+  function applyAdminStatsPayload(data) {
+    if (!data) return;
+    const panel = document.getElementById("adminStatsPanel");
+    if (panel) panel.style.display = "block";
 
-    if (!pin) {
-      errEl.textContent = "Please enter your POS Admin PIN to save.";
+    const todayVal = Number(data.todayVisits) || 0;
+    const last7Val = Number(data.last7DaysVisits) || 0;
+    const allTimeVal = Number(data.allTimeVisits) || 0;
+    const subs = Array.isArray(data.subscribers) ? data.subscribers : [];
+    const subCount = typeof data.subscriberCount === "number" ? data.subscriberCount : subs.length;
+
+    cachedAdminSubscribers = subs;
+
+    document.getElementById("statTodayVisits").textContent = todayVal.toLocaleString();
+    document.getElementById("statLast7Visits").textContent = last7Val.toLocaleString();
+    document.getElementById("statAllTimeVisits").textContent = allTimeVal.toLocaleString();
+    document.getElementById("statSubCount").textContent = subCount.toLocaleString();
+    document.getElementById("statSubLabel").textContent = "Active Subscribers (" + subCount + ")";
+
+    const summaryEl = document.getElementById("adminSubSummaryLine");
+    if (summaryEl) {
+      summaryEl.textContent = subCount === 1
+        ? "1 active email subscriber"
+        : (subCount + " active email subscribers");
+    }
+
+    const brevoBadge = document.getElementById("brevoStatusBadge");
+    if (brevoBadge) {
+      if (data.brevoConfigured === true) {
+        brevoBadge.style.color = "#6ee7b7";
+        brevoBadge.textContent = "\u2713 Brevo Connected";
+      } else if (data.brevoConfigured === false) {
+        brevoBadge.style.color = "#fbbf24";
+        brevoBadge.textContent = "Setup Needed (Mode B Ready)";
+      } else {
+        brevoBadge.textContent = "";
+      }
+    }
+
+    renderAdminSubscriberList();
+  }
+
+  function toggleAdminSubscriberList() {
+    isRosterExpanded = !isRosterExpanded;
+    renderAdminSubscriberList();
+  }
+
+  function renderAdminSubscriberList() {
+    const listEl = document.getElementById("adminSubscriberList");
+    const toggleBtn = document.getElementById("btnToggleRosterList");
+    if (!listEl || !toggleBtn) return;
+
+    const count = cachedAdminSubscribers.length;
+    toggleBtn.textContent = isRosterExpanded
+      ? ("Hide Subscriber Roster \u25B4")
+      : ("Show Subscriber Roster (" + count + ") \u25BE");
+
+    if (!isRosterExpanded) {
+      listEl.style.display = "none";
       return;
     }
-    errEl.textContent = "";
-    btn.disabled = true;
-    btn.textContent = "Saving...";
 
-    const stamp = new Date().toLocaleDateString([], { month: "short", day: "numeric" });
-    const scheduleObj = {
-      heading: heading,
-      datesText: datesText,
-      updatedAt: stamp
-    };
+    listEl.style.display = "block";
+    if (count === 0) {
+      listEl.innerHTML = '<div style="padding:8px; color:var(--text-sub); font-size:0.76rem; text-align:center;">No subscribers yet. Visitors can sign up right under the Breezeway banner!</div>';
+      return;
+    }
 
-    fetch(D1_API_URL, {
+    let html = "";
+    cachedAdminSubscribers.forEach(function(sub) {
+      const em = String(sub.email || "").trim();
+      const nm = String(sub.name || "").trim();
+      const dt = sub.createdAt ? String(sub.createdAt).slice(0, 10) : "";
+      html +=
+        '<div class="sub-roster-item">' +
+          '<div style="word-break:break-all;">' +
+            '<strong style="color:var(--seal-ivory);">' + escapeHtml(em) + '</strong>' +
+            (nm ? (' <span style="color:var(--hippo-gold); font-weight:700;">(' + escapeHtml(nm) + ')</span>') : '') +
+            (dt ? (' <span style="color:var(--text-muted); font-size:0.68rem;">&bull; ' + escapeHtml(dt) + '</span>') : '') +
+          '</div>' +
+          '<button type="button" class="btn-sub-remove" data-email="' + escapeHtml(em) + '" onclick="removeSubscriberFromAdmin(this.getAttribute('data-email'))">Remove</button>' +
+        '</div>';
+    });
+    listEl.innerHTML = html;
+  }
+
+  function unlockShopAdminDashboard() {
+    const pin = getActiveAdminPinInput();
+    const btn = document.getElementById("btnUnlockAdminStats");
+
+    if (!pin) {
+      setAdminStatusMsg("Enter your POS Admin PIN above to unlock traffic & subscriber stats.", true);
+      return Promise.resolve(null);
+    }
+
+    setAdminStatusMsg("", true);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Unlocking...";
+    }
+
+    return fetch(D1_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        action: "saveSettings",
-        adminPin: pin,
-        settings: {
-          breezewaySchedule: scheduleObj
-        }
+        action: "getShopAdminStats",
+        adminPin: pin
       })
     })
       .then(function(res) {
@@ -1149,18 +1832,346 @@
         });
       })
       .then(function(d) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "\u2713 Unlocked";
+        }
+        unlockedAdminPin = pin;
+        markBrowserAsAdmin();
+        applyAdminStatsPayload(d);
+        return d;
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "\uD83D\uDD13 Unlock Stats";
+        }
+        setAdminStatusMsg(err.message || "Invalid Admin PIN or could not load stats.", true);
+        return null;
+      });
+  }
+
+  function removeSubscriberFromAdmin(emailToRemove) {
+    const emailVal = String(emailToRemove || "").trim();
+    const pin = getActiveAdminPinInput();
+    if (!emailVal || !pin) {
+      setAdminStatusMsg("Admin PIN required to remove a subscriber.", true);
+      return;
+    }
+
+    setAdminStatusMsg("Removing " + emailVal + "...", false);
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "removeSubscriber",
+        adminPin: pin,
+        email: emailVal
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function(d) {
+        applyAdminStatsPayload(d);
+        setAdminStatusMsg("\u2713 Removed " + emailVal + " from subscriber list.", false);
+        showToast("\u2713 Subscriber Removed");
+      })
+      .catch(function(err) {
+        setAdminStatusMsg(err.message || "Could not remove subscriber.", true);
+      });
+  }
+
+  function buildCurrentSchedulePayload() {
+    const heading = document.getElementById("adminBreezewayTitleInput").value.trim();
+    const datesText = document.getElementById("adminBreezewayTextInput").value.trim();
+    const stamp = new Date().toLocaleDateString([], { month: "short", day: "numeric" });
+    return {
+      heading: heading,
+      datesText: datesText,
+      updatedAt: stamp
+    };
+  }
+
+  function saveScheduleToD1Request(pin, scheduleObj) {
+    return fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "saveSettings",
+        adminPin: pin,
+        settings: {
+          breezewaySchedule: scheduleObj
+        }
+      })
+    }).then(function(res) {
+      return res.json().then(function(d) {
+        if (!res.ok || !d || !d.ok) {
+          throw new Error((d && d.error) || ("HTTP " + res.status));
+        }
+        return d;
+      });
+    });
+  }
+
+  function saveBreezewayDatesToD1() {
+    const pin = getActiveAdminPinInput();
+    const btn = document.getElementById("adminSaveBtn");
+
+    if (!pin) {
+      setAdminStatusMsg("Please enter your POS Admin PIN above to save.", true);
+      return;
+    }
+
+    setAdminStatusMsg("", true);
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+
+    const scheduleObj = buildCurrentSchedulePayload();
+
+    saveScheduleToD1Request(pin, scheduleObj)
+      .then(function(d) {
         btn.disabled = false;
         btn.textContent = "Save Live to Page";
+        unlockedAdminPin = pin;
+        markBrowserAsAdmin();
         latestD1Settings.breezewaySchedule = scheduleObj;
         if (d.lastUpdated) lastKnownUpdated = String(d.lastUpdated);
         renderBreezewayBanner();
-        closeAdminScheduleModal();
+        setAdminStatusMsg("\u2713 Breezeway Pop-Up Dates saved live!", false);
         showToast("\u2713 Breezeway Pop-Up Dates Updated Live!");
       })
       .catch(function(err) {
         btn.disabled = false;
         btn.textContent = "Save Live to Page";
-        errEl.textContent = err.message || "Could not save (check Admin PIN).";
+        setAdminStatusMsg(err.message || "Could not save (check Admin PIN).", true);
+      });
+  }
+
+  // MODE B: Copy BCC Emails & Save + Open Pre-Written Outlook BCC Draft
+  function ensureSubscribersLoadedForAdmin(pin) {
+    if (unlockedAdminPin === pin && Array.isArray(cachedAdminSubscribers) && document.getElementById("adminStatsPanel").style.display === "block") {
+      return Promise.resolve(cachedAdminSubscribers);
+    }
+    return fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "getShopAdminStats",
+        adminPin: pin
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          unlockedAdminPin = pin;
+          markBrowserAsAdmin();
+          applyAdminStatsPayload(d);
+          return cachedAdminSubscribers;
+        });
+      });
+  }
+
+  function copyAdminBccEmailsOnly() {
+    const pin = getActiveAdminPinInput();
+    if (!pin) {
+      setAdminStatusMsg("Enter your POS Admin PIN first to copy subscriber BCC emails.", true);
+      return;
+    }
+
+    ensureSubscribersLoadedForAdmin(pin)
+      .then(function(subs) {
+        const emails = (subs || []).map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
+        if (emails.length === 0) {
+          setAdminStatusMsg("No active subscribers to copy yet.", true);
+          return;
+        }
+        const bccList = emails.join("; ");
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(bccList).then(function() {
+            setAdminStatusMsg("\u2713 Copied " + emails.length + " subscriber email(s) to clipboard for BCC!", false);
+            showToast("\u2713 Copied " + emails.length + " BCC Emails!");
+          }).catch(function() {
+            setAdminStatusMsg("Subscribers (" + emails.length + "): " + bccList, false);
+          });
+        } else {
+          setAdminStatusMsg("Subscribers (" + emails.length + "): " + bccList, false);
+        }
+      })
+      .catch(function(err) {
+        setAdminStatusMsg(err.message || "Could not fetch subscriber emails (check Admin PIN).", true);
+      });
+  }
+
+  function saveAndOpenOutlookBccDraft() {
+    const pin = getActiveAdminPinInput();
+    const scheduleObj = buildCurrentSchedulePayload();
+    const btn = document.getElementById("btnModeBOutlook");
+
+    if (!pin) {
+      setAdminStatusMsg("Enter your POS Admin PIN above first.", true);
+      return;
+    }
+    if (!scheduleObj.datesText) {
+      setAdminStatusMsg("Enter upcoming Breezeway Dates & Hours before preparing a Pop-Up Alert email.", true);
+      return;
+    }
+
+    setAdminStatusMsg("", true);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving & Preparing Draft...";
+    }
+
+    Promise.all([
+      saveScheduleToD1Request(pin, scheduleObj),
+      ensureSubscribersLoadedForAdmin(pin)
+    ])
+      .then(function(results) {
+        const saveRes = results[0];
+        const subs = results[1] || [];
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Save & Open Outlook BCC Draft";
+        }
+
+        latestD1Settings.breezewaySchedule = scheduleObj;
+        if (saveRes && saveRes.lastUpdated) lastKnownUpdated = String(saveRes.lastUpdated);
+        renderBreezewayBanner();
+
+        const emails = subs.map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
+        if (emails.length > 0 && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(emails.join("; ")).catch(function() {});
+        }
+
+        const subjectTitle = scheduleObj.heading || "USTRANSCOM Booster Club - Upcoming Breezeway Pop-Up!";
+        const emailBody =
+          "Teammates,\r\n\r\n" +
+          "The USTRANSCOM Booster Club will be set up in the Breezeway!\r\n\r\n" +
+          "WHEN & WHERE:\r\n" +
+          scheduleObj.datesText + "\r\n\r\n" +
+          "WALK-UP DESK PICKUP:\r\n" +
+          "Building 1900E, Room 290 (MSgt Jacob Dunn - In the back with the courier flags)\r\n\r\n" +
+          "BROWSE LIVE MERCHANDISE STOCK & PHOTOS:\r\n" +
+          PUBLIC_SHOP_URL + "\r\n\r\n" +
+          "(Coins, OCP & Color Patches - 2 for $15 Mix & Match, Lanyards, Stickers & Badge Reels! Cash & Zeffy Card / Apple Pay / Google Pay accepted.)\r\n\r\n" +
+          "---\r\n" +
+          "To unsubscribe from Breezeway Pop-Up alerts at any time, visit " + PUBLIC_SHOP_URL + " and click Unsubscribe under the Breezeway banner.";
+
+        const bccParam = emails.join(",");
+        let mailtoHref = "mailto:?bcc=" + encodeURIComponent(bccParam) +
+          "&subject=" + encodeURIComponent(subjectTitle) +
+          "&body=" + encodeURIComponent(emailBody);
+
+        // Guard against URL length limits on large rosters (clipboard already holds full semicolon list!)
+        if (mailtoHref.length > 1950) {
+          mailtoHref = "mailto:?subject=" + encodeURIComponent(subjectTitle) +
+            "&body=" + encodeURIComponent(emailBody);
+          setAdminStatusMsg("\u2713 Saved live! Roster is large (" + emails.length + " emails) so all BCC emails were copied to your clipboard\u2014paste into BCC in Outlook!", false);
+        } else {
+          setAdminStatusMsg("\u2713 Saved live & opened Outlook BCC draft (" + emails.length + " subscriber(s); BCC also copied to clipboard)!", false);
+        }
+
+        showToast("\u2713 Saved Live & Opening Outlook Draft!");
+        const mailLink = document.createElement("a");
+        mailLink.href = mailtoHref;
+        mailLink.style.display = "none";
+        document.body.appendChild(mailLink);
+        mailLink.click();
+        setTimeout(function() {
+          if (mailLink.parentNode) mailLink.parentNode.removeChild(mailLink);
+        }, 300);
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Save & Open Outlook BCC Draft";
+        }
+        setAdminStatusMsg(err.message || "Could not save or prepare Outlook draft (check Admin PIN).", true);
+      });
+  }
+
+  // MODE A: Save + 1-Click Cloud Auto-Email Blast via Cloudflare Brevo (broadcastPopUpAlert)
+  function saveAndBroadcastViaBrevo() {
+    const pin = getActiveAdminPinInput();
+    const scheduleObj = buildCurrentSchedulePayload();
+    const btn = document.getElementById("btnModeABrevo");
+    const tipBox = document.getElementById("brevoSetupTipBox");
+
+    if (!pin) {
+      setAdminStatusMsg("Enter your POS Admin PIN above first.", true);
+      return;
+    }
+    if (!scheduleObj.datesText) {
+      setAdminStatusMsg("Enter upcoming Breezeway Dates & Hours before emailing subscribers.", true);
+      return;
+    }
+
+    if (tipBox) tipBox.style.display = "none";
+    setAdminStatusMsg("", true);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Saving & Sending...";
+    }
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "broadcastPopUpAlert",
+        adminPin: pin,
+        heading: scheduleObj.heading,
+        datesText: scheduleObj.datesText,
+        updatedAt: scheduleObj.updatedAt,
+        shopUrl: PUBLIC_SHOP_URL
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function(d) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Save & Auto-Email Subscribers";
+        }
+        unlockedAdminPin = pin;
+        markBrowserAsAdmin();
+
+        latestD1Settings.breezewaySchedule = scheduleObj;
+        if (d.lastUpdated) lastKnownUpdated = String(d.lastUpdated);
+        renderBreezewayBanner();
+
+        if (d.needsBrevoSetup) {
+          if (tipBox) tipBox.style.display = "block";
+          setAdminStatusMsg("\u2713 Dates saved live! Brevo cloud secrets aren't configured yet\u2014see tip below or click Mode B (Outlook BCC).", false);
+          showToast("\u2713 Dates Saved Live! (See Brevo Setup Tip)");
+          return;
+        }
+
+        const sentNum = typeof d.sentCount === "number" ? d.sentCount : (typeof d.emailedCount === "number" ? d.emailedCount : cachedAdminSubscribers.length);
+        setAdminStatusMsg("\u2713 Saved live & auto-emailed " + sentNum + " subscriber(s) via Brevo!", false);
+        showToast("\u2713 Saved & Emailed " + sentNum + " Subscriber(s)!");
+        unlockShopAdminDashboard();
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Save & Auto-Email Subscribers";
+        }
+        setAdminStatusMsg(err.message || "Broadcast failed (check Admin PIN).", true);
       });
   }
 
@@ -1174,6 +2185,7 @@
   renderBreezewayBanner();
   renderMerchShowcase();
   fetchLiveShowcaseData(false);
+  recordSilentPublicVisitOnce();
 
   setInterval(function() {
     if (document.visibilityState === "visible") {
