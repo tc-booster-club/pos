@@ -2040,6 +2040,12 @@
   }
 
   function closeAdminScheduleModal() {
+    unlockedAdminPin = "";
+    cachedAdminSubscribers = [];
+    document.getElementById("adminUnlockedConsole").style.display = "none";
+    document.getElementById("adminPinGateCard").style.display = "block";
+    const gateInput = document.getElementById("adminPinGateInput");
+    if (gateInput) gateInput.value = "";
     document.getElementById("adminScheduleModal").style.display = "none";
   }
 
@@ -2475,7 +2481,7 @@
           "To unsubscribe from Breezeway Pop-Up alerts at any time, visit " + PUBLIC_SHOP_URL + " and click Unsubscribe in the Pop-Up Email Alerts box."
         ].join("\r\n");
 
-        const bccParam = emails.join(",");
+        const bccParam = emails.join(";");
         let mailtoHref = "mailto:?bcc=" + encodeURIComponent(bccParam) +
           "&subject=" + encodeURIComponent(subjectTitle) +
           "&body=" + encodeURIComponent(emailBody);
