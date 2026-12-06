@@ -952,7 +952,7 @@
       color: var(--ink-secondary);
       margin-bottom: 5px;
     }
-    .form-field input, .form-field textarea {
+    .form-field input, .form-field textarea, .form-field select {
       width: 100%;
       padding: 10px 13px;
       border: 1.5px solid var(--border-strong);
@@ -962,10 +962,99 @@
       color: var(--ink-primary);
       background: #ffffff;
     }
-    .form-field input:focus, .form-field textarea:focus {
+    .form-field input:focus, .form-field textarea:focus, .form-field select:focus {
       outline: none;
       border-color: var(--cmd-blue);
       box-shadow: 0 0 0 3px rgba(2, 85, 163, 0.14);
+    }
+    .adm-log-bar {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-left: 4px solid var(--cmd-blue);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+    }
+    .outlook-confirm-bar {
+      display: none;
+      margin-top: 12px;
+      background: var(--emerald-bg);
+      border: 1.5px solid var(--emerald-border);
+      border-left: 4px solid #059669;
+      border-radius: 10px;
+      padding: 11px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.86rem;
+      color: var(--emerald-ink);
+      font-weight: 800;
+    }
+    .sub-status-pill {
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.12s ease;
+    }
+    .sub-status-pill.is-new {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+      border-color: var(--amber-border);
+    }
+    .sub-status-pill.is-new:hover {
+      background: #fde68a;
+    }
+    .sub-status-pill.is-notified {
+      background: var(--emerald-bg);
+      color: var(--emerald-ink);
+      border-color: var(--emerald-border);
+    }
+    .sub-status-pill.is-notified:hover {
+      background: #d1fae5;
+    }
+    .mil-tag-pill {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      font-weight: 900;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .new-event-check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+    .new-event-check-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--cmd-blue);
+      flex-shrink: 0;
+      cursor: pointer;
     }
     .preset-pills-row {
       display: flex;
@@ -1215,7 +1304,7 @@
       <section class="rail-card subscribe-card">
         <div id="bwSubscribeView">
           <div class="rail-eyebrow" style="margin-bottom:4px;">
-            <span>&#128276; Email Alerts</span>
+            <span>&#128276; Pop-Up Email Alerts</span>
             <button type="button" class="btn-link-subtle" onclick="togglePopUpUnsubscribeView(true)">Unsubscribe</button>
           </div>
           <p class="sub-helper-text" style="margin-bottom:10px;">
@@ -1407,21 +1496,22 @@
         </div>
       </div>
 
-      <!-- TAB 2: BREEZEWAY POP-UP SCHEDULE EDITOR -->
+      <!-- TAB 2: BREEZEWAY POP-UP SCHEDULE EDITOR (SAFEGUARDS #1 & #3) -->
       <div class="admin-tab-pane" id="admPane_schedule">
         <div class="admin-box">
           <div class="admin-box-hdr">
             <span class="admin-box-title">&#128197; Edit Live Breezeway Pop-Up Banner</span>
+            <span id="admActiveEventBadge" style="font-size:0.76rem; font-weight:800; color:var(--cmd-blue); background:#eff6ff; border:1px solid #bfdbfe; padding:3px 10px; border-radius:99px;">No Active Event</span>
           </div>
           <p style="margin:0 0 12px 0; font-size:0.88rem; color:var(--ink-secondary);">
-            Choose a quick template or type custom hours below. Saving updates <code style="color:var(--cmd-blue); font-weight:800;">shop.html</code> immediately across all phones and computers.
+            Choose a quick template (auto-sets 13:30 banner expiration) or type custom hours below. Saving updates <code style="color:var(--cmd-blue); font-weight:800;">shop.html</code> immediately across all phones and computers.
           </p>
 
           <div class="preset-pills-row">
-            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('today')">+ Today 1100&ndash;1300</button>
-            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('thurs')">+ This Thursday 1100&ndash;1300</button>
-            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('wed')">+ This Wednesday 1100&ndash;1300</button>
-            <button type="button" class="btn-preset" onclick="clearBreezewayDatesField()">Reset / Clear</button>
+            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('today')">+ Today 1100&ndash;1300 (Expires 13:30)</button>
+            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('thurs')">+ This Thursday 1100&ndash;1300 (Expires 13:30)</button>
+            <button type="button" class="btn-preset" onclick="applyBreezewayQuickPreset('wed')">+ This Wednesday 1100&ndash;1300 (Expires 13:30)</button>
+            <button type="button" class="btn-preset" onclick="clearBreezewayDatesField()">Reset Fields</button>
           </div>
 
           <div class="form-field">
@@ -1433,47 +1523,133 @@
             <textarea id="adminBreezewayTextInput" rows="3" placeholder="e.g., Thursday from 1100 - 1300 in the Main Breezeway! (Leave blank to revert to standard walk-up message)" oninput="refreshAdminShareBlurbs()"></textarea>
           </div>
 
+          <div class="form-field">
+            <label for="adminBreezewayExpireInput">&#9200; Auto-Expire Date &amp; Time (Optional &mdash; Hides Stale Banner Automatically)</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <input type="datetime-local" id="adminBreezewayExpireInput" style="max-width:270px;">
+              <button type="button" class="btn-preset" onclick="applyExpireQuickHelper('today1330')">Today 13:30</button>
+              <button type="button" class="btn-preset" onclick="applyExpireQuickHelper('wed1330')">Wed 13:30</button>
+              <button type="button" class="btn-preset" onclick="applyExpireQuickHelper('thurs1330')">Thu 13:30</button>
+              <button type="button" class="btn-link-subtle" onclick="document.getElementById('adminBreezewayExpireInput').value='';">No Auto-Expire</button>
+            </div>
+          </div>
+
+          <label class="new-event-check-row" for="adminStartNewEventChk">
+            <input type="checkbox" id="adminStartNewEventChk">
+            <span>
+              <strong>Start New Pop-Up Event (Reset Notified Status)</strong><br>
+              <span style="color:var(--ink-secondary); font-size:0.81rem;">Leave unchecked for minor typo/time edits on the current pop-up so already-notified subscribers stay marked <strong>Notified</strong>. Check this box (or click <em>Save as New Pop-Up Event</em>) when scheduling a brand-new pop-up day!</span>
+            </span>
+          </label>
+
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn-close" style="background:var(--danger-bg); color:var(--danger-ink); border-color:var(--danger-border);" onclick="clearAndSaveDefaultBanner()">Clear Live Banner</button>
-            <button type="button" class="btn-save" id="adminSaveBtn" onclick="saveBreezewayDatesToD1()">&#10003; Save Live to Page</button>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-action-blue" id="adminSaveNewEvtBtn" onclick="saveBreezewayDatesToD1(true)">&#9733; Save as New Pop-Up Event</button>
+              <button type="button" class="btn-save" id="adminSaveBtn" onclick="saveBreezewayDatesToD1(false)">&#10003; Save Live to Page</button>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- TAB 3: SUBSCRIBER ROSTER & EMAIL BROADCAST MODES -->
+      <!-- TAB 3: SUBSCRIBER ROSTER & SMART HYBRID EMAIL BROADCAST MODES -->
       <div class="admin-tab-pane" id="admPane_subscribers">
+
+        <!-- SAFEGUARD #6: SHARED DUAL-ADMIN LAST BROADCAST AUDIT BAR -->
+        <div class="adm-log-bar" id="admLastBroadcastBar">
+          <div>
+            <strong style="color:var(--cmd-blue);">&#128221; Shared Admin Broadcast Log:</strong>
+            <span id="admLastBroadcastText">No pop-up broadcast recorded yet.</span>
+          </div>
+          <span id="admLastBroadcastStamp" style="font-size:0.78rem; font-weight:800; color:var(--ink-muted);"></span>
+        </div>
+
+        <!-- SAFEGUARD #2: NOTICE TYPE / SUBJECT PREFIX SELECTOR -->
+        <div class="admin-box" style="padding:14px 18px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div>
+              <span class="admin-box-title">&#127991; Alert Notice Type (Subject Prefix)</span>
+              <div style="font-size:0.81rem; color:var(--ink-secondary); margin-top:2px;">Applies to both Mode B (Outlook BCC) and Mode A (Brevo Cloud) when sending updates or cancellations.</div>
+            </div>
+            <select id="admNoticePrefixSelect" aria-label="Alert Notice Type" style="padding:8px 12px; border:1.5px solid var(--border-strong); border-radius:8px; font-size:0.88rem; font-weight:800; color:var(--deep-navy); background:#ffffff; min-width:255px;">
+              <option value="">Standard Pop-Up Alert</option>
+              <option value="[UPDATED]">[UPDATED] Time/Location Change</option>
+              <option value="[CANCELED]">[CANCELED] Pop-Up Canceled</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SAFEGUARDS #4, #5 & #8: MODE B OUTLOOK BCC DRAFTS (NEW ONLY VS ALL + 2-STEP CONFIRMATION) -->
         <div class="admin-box">
           <div class="admin-box-hdr">
-            <span class="admin-box-title">&#9993; Mode B: Outlook BCC Draft (Works Immediately &mdash; Zero Setup)</span>
+            <span class="admin-box-title">&#9993; Mode B: Outlook BCC Drafts (.mil + Unnotified Queue)</span>
+            <span id="admMilQueueBadge" style="font-size:0.78rem; font-weight:800; color:var(--cmd-blue);"></span>
           </div>
-          <p style="margin:0 0 11px 0; font-size:0.86rem; color:var(--ink-secondary);">
-            Saves your Breezeway dates live to D1, copies subscriber emails to your clipboard, and opens a pre-written Outlook email draft with all subscribers in BCC.
+          <p style="margin:0 0 11px 0; font-size:0.85rem; color:var(--ink-secondary);">
+            Pre-fills <code>To: harsh.m.vaidya.mil@mail.mil</code>, puts subscribers in semicolon-separated <code>BCC</code> (and copies BCC to clipboard), and includes live in-stock items &gt; 0.
           </p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button type="button" class="btn-action-blue" id="btnModeBOutlook" onclick="saveAndOpenOutlookBccDraft()">Save &amp; Open Outlook BCC Draft</button>
-            <button type="button" class="btn-close" onclick="copyAdminBccEmailsOnly()">Copy BCC Emails</button>
-            <button type="button" class="btn-close" onclick="exportSubscribersCsv()">Export Subscribers CSV</button>
+            <button type="button" class="btn-action-blue" id="btnModeBOutlookNew" onclick="saveAndOpenOutlookBccDraft(true)">Outlook BCC: New / Unnotified Only (0)</button>
+            <button type="button" class="btn-close" id="btnModeBOutlookAll" style="border-color:var(--cmd-blue); color:var(--cmd-blue);" onclick="saveAndOpenOutlookBccDraft(false)">Outlook BCC: All Subscribers (0)</button>
+            <button type="button" class="btn-close" id="btnCopyNewBcc" onclick="copyAdminBccEmailsOnly(true)">Copy New BCC Emails</button>
+            <button type="button" class="btn-close" onclick="copyAdminBccEmailsOnly(false)">Copy All BCC</button>
+          </div>
+
+          <!-- SAFEGUARD #5: SAFE 2-STEP OUTLOOK SENT CONFIRMATION BAR -->
+          <div class="outlook-confirm-bar" id="outlookSentConfirmBar">
+            <span id="outlookSentConfirmPrompt">Did you hit Send in Outlook? &rarr;</span>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn-save" id="btnConfirmOutlookSent" style="padding:7px 14px; font-size:0.82rem;" onclick="confirmPendingOutlookBccSent()">Confirm Sent: Mark 0 Notified</button>
+              <button type="button" class="btn-close" style="padding:6px 11px; font-size:0.78rem;" onclick="dismissPendingOutlookConfirm()">Not Yet / Dismiss</button>
+            </div>
           </div>
         </div>
 
+        <!-- OPTION 1 SMART HYBRID MODE A: BREVO CLOUD AUTO-SEND (PERSONAL EMAILS ONLY) + SINGLE TEST BOX -->
         <div class="admin-box">
           <div class="admin-box-hdr">
-            <span class="admin-box-title">&#9889; Mode A: 1-Click Cloud Auto-Send (Brevo Blast)</span>
+            <span class="admin-box-title">&#9889; Mode A: Smart Hybrid Brevo Auto-Send (Personal Emails)</span>
             <span id="brevoStatusBadge" style="font-size:0.78rem; font-weight:800;"></span>
           </div>
-          <p style="margin:0 0 11px 0; font-size:0.86rem; color:var(--ink-secondary);">
-            Saves Breezeway dates live and emails every subscriber 1-to-1 automatically from Cloudflare.
+          <p style="margin:0 0 11px 0; font-size:0.85rem; color:var(--ink-secondary);">
+            Emails personal addresses (Gmail/Yahoo/iCloud/etc.) 1-to-1 via Brevo and leaves <code>.mil</code> subscribers queued as <strong>New</strong> for Mode B Outlook BCC above!
           </p>
-          <button type="button" class="btn-action-amber" id="btnModeABrevo" onclick="saveAndBroadcastViaBrevo()">Save &amp; Auto-Email Subscribers</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn-action-amber" id="btnModeABrevoNew" onclick="saveAndBroadcastViaBrevo(true)">Auto-Email New Personal Subscribers (0)</button>
+            <button type="button" class="btn-close" id="btnModeABrevoAll" style="border-color:var(--seal-amber); color:#9a3412;" onclick="saveAndBroadcastViaBrevo(false)">Auto-Email All Personal Subscribers (0)</button>
+          </div>
+
           <div class="brevo-tip-box" id="brevoSetupTipBox">
-            <strong>Cloudflare Brevo Secrets Needed:</strong> Dates were saved live! To enable 1-click cloud emailing, add <code>BREVO_API_KEY</code> and <code>ALERT_FROM_EMAIL</code> in Cloudflare Pages &rarr; Settings &rarr; Environment Variables, then redeploy. Until then, use <strong>Mode B (Outlook BCC)</strong> above!
+            <strong>Cloudflare Brevo Secrets Needed:</strong> Dates were saved live! To enable 1-click cloud emailing, add <code>BREVO_API_KEY</code> and <code>BREVO_SENDER_EMAIL</code> in Cloudflare Pages &rarr; Settings &rarr; Environment Variables, then redeploy. Until then, use <strong>Mode B (Outlook BCC)</strong> above!
+          </div>
+
+          <!-- SAFEGUARD #8 / SINGLE-ADDRESS ADMIN TEST EMAIL BOX -->
+          <div style="margin-top:14px; padding-top:12px; border-top:1px dashed var(--border-strong);">
+            <label for="admTestEmailInput" style="display:block; font-size:0.78rem; font-weight:900; text-transform:uppercase; color:var(--ink-secondary); margin-bottom:6px;">
+              &#129514; Send [TEST] Email to 1 Personal Address (Does Not Email Roster or Alter Live Banner)
+            </label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="email" id="admTestEmailInput" placeholder="your.personal@gmail.com" style="flex:1; min-width:210px; padding:8px 12px; border:1.5px solid var(--border-strong); border-radius:8px; font-size:0.88rem; font-weight:600;" oninput="checkAdminTestEmailMilWarning()" onkeydown="if(event.key==='Enter'){event.preventDefault();sendSingleAdminTestEmail();}">
+              <button type="button" class="btn-close" id="btnSendTestEmail" style="border-color:var(--cmd-blue); color:var(--cmd-blue); font-weight:800;" onclick="sendSingleAdminTestEmail()">Send [TEST] Preview</button>
+            </div>
+            <div id="admTestEmailMilWarn" style="display:none; margin-top:6px; font-size:0.8rem; font-weight:700; color:var(--amber-ink);">
+              &#9888; Heads-up: DoW / NIPR gateways often block external Brevo relays to <code>.mil</code> addresses. Use a personal email (Gmail, iCloud, Yahoo) to preview Brevo formatting!
+            </div>
           </div>
         </div>
 
+        <!-- SUBSCRIBER ROSTER WITH CLICKABLE NOTIFIED / NEW BADGE TOGGLE & RESET ALL -->
         <div class="admin-box" style="margin-bottom:0;">
           <div class="admin-box-hdr">
             <span class="admin-box-title" id="adminSubSummaryLine">Active Email Subscribers (0)</span>
-            <input type="search" id="admSubSearchInput" placeholder="Filter emails..." style="background:#ffffff; border:1.5px solid var(--border-strong); color:var(--ink-primary); border-radius:7px; padding:6px 11px; font-size:0.84rem;" oninput="renderAdminSubscriberList()">
+            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+              <input type="search" id="admSubSearchInput" placeholder="Filter emails..." style="background:#ffffff; border:1.5px solid var(--border-strong); color:var(--ink-primary); border-radius:7px; padding:6px 10px; font-size:0.82rem; width:165px;" oninput="renderAdminSubscriberList()">
+              <button type="button" class="btn-close" style="padding:6px 10px; font-size:0.78rem;" onclick="resetAllSubscribersToUnnotified()">Reset All to Unnotified</button>
+              <button type="button" class="btn-close" style="padding:6px 10px; font-size:0.78rem;" onclick="exportSubscribersCsv()">Export CSV</button>
+            </div>
+          </div>
+          <div style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:6px;">
+            Tip: Click any subscriber&#39;s <strong>New</strong> or <strong>&#10003; Notified</strong> badge to toggle their status for the current pop-up event.
           </div>
           <div class="sub-roster-scroll" id="adminSubscriberList"></div>
         </div>
@@ -1536,9 +1712,14 @@
   let activeCatalogFilter = "all";
   let toastTimer = null;
 
+  const OUTLOOK_DEFAULT_TO_EMAIL = "harsh.m.vaidya.mil@mail.mil";
+
   // Admin state (kept strictly in memory until locked/closed)
   let unlockedAdminPin = "";
   let cachedAdminSubscribers = [];
+  let cachedActiveEventId = "";
+  let cachedInStockSummary = "";
+  let pendingOutlookConfirmEmails = [];
 
   function formatPublicItemName(rawName) {
     const s = String(rawName || "").trim();
@@ -1613,15 +1794,30 @@
     return { barCls: "stock-bar", cardCls: "", label: n + " in Stock" };
   }
 
+  // Safeguard #1: Client-side immediate auto-expiration check
+  function isBreezewayScheduleExpiredClient(bwObj) {
+    if (!bwObj || typeof bwObj !== "object") return false;
+    const expMs = Number(bwObj.expiresAtEpochMs) || 0;
+    if (expMs > 0 && Date.now() >= expMs) return true;
+    return false;
+  }
+
+  function getActiveNonExpiredBreezeway() {
+    const bw = (latestD1Settings && latestD1Settings.breezewaySchedule && typeof latestD1Settings.breezewaySchedule === "object")
+      ? latestD1Settings.breezewaySchedule
+      : null;
+    if (!bw || isBreezewayScheduleExpiredClient(bw)) return null;
+    const customText = bw.datesText ? String(bw.datesText).trim() : "";
+    if (!customText) return null;
+    return bw;
+  }
+
   function renderBreezewayBanner() {
     const box = document.getElementById("breezewayCallout");
     const hEl = document.getElementById("breezewayHeading");
     const txtEl = document.getElementById("breezewayDatesText");
 
-    const bw = (latestD1Settings && latestD1Settings.breezewaySchedule && typeof latestD1Settings.breezewaySchedule === "object")
-      ? latestD1Settings.breezewaySchedule
-      : null;
-
+    const bw = getActiveNonExpiredBreezeway();
     const customText = bw && bw.datesText ? String(bw.datesText).trim() : "";
     const customTitle = bw && bw.heading ? String(bw.heading).trim() : "";
 
@@ -1921,7 +2117,8 @@
       body: JSON.stringify({
         action: "subscribePopUp",
         email: emailVal,
-        name: nameVal
+        name: nameVal,
+        shopUrl: PUBLIC_SHOP_URL
       })
     })
       .then(function(res) {
@@ -1932,15 +2129,27 @@
           return d;
         });
       })
-      .then(function() {
+      .then(function(d) {
         if (btn) {
           btn.disabled = false;
           btn.textContent = "Notify Me of Pop-Ups";
         }
         if (nameEl) nameEl.value = "";
         if (emailEl) emailEl.value = "";
-        setPopUpFeedback("\u2713 You're on the list! We'll email you when Breezeway pop-ups are scheduled.", false);
-        showToast("\u2713 Subscribed to Breezeway Pop-Up Alerts!");
+
+        if (d && d.instantEmailSent === true) {
+          setPopUpFeedback("\u2713 You're on the list! Check your inbox now\u2014we just emailed you the active Breezeway pop-up details!", false);
+          showToast("\u2713 Subscribed & Pop-Up Details Emailed!");
+        } else if (d && d.isMil && d.activePopUpPosted) {
+          setPopUpFeedback("\u2713 Added to our .mil Outlook alert list! (Active Breezeway pop-up hours are posted right above!)", false);
+          showToast("\u2713 Added to .mil Pop-Up Alert List!");
+        } else if (d && d.isMil) {
+          setPopUpFeedback("\u2713 Added to our .mil Outlook alert list! We'll BCC you when our next Breezeway pop-up is scheduled.", false);
+          showToast("\u2713 Subscribed to .mil Pop-Up Alerts!");
+        } else {
+          setPopUpFeedback("\u2713 You're on the list! We'll email you when Breezeway pop-ups are scheduled.", false);
+          showToast("\u2713 Subscribed to Breezeway Pop-Up Alerts!");
+        }
       })
       .catch(function(err) {
         if (btn) {
@@ -2039,9 +2248,22 @@
     }
   }
 
-  function closeAdminScheduleModal() {
+  function wipeSensitiveAdminState() {
     unlockedAdminPin = "";
     cachedAdminSubscribers = [];
+    cachedActiveEventId = "";
+    cachedInStockSummary = "";
+    pendingOutlookConfirmEmails = [];
+    const confirmBar = document.getElementById("outlookSentConfirmBar");
+    if (confirmBar) confirmBar.style.display = "none";
+    const newEvtChk = document.getElementById("adminStartNewEventChk");
+    if (newEvtChk) newEvtChk.checked = false;
+    const prefixSel = document.getElementById("admNoticePrefixSelect");
+    if (prefixSel) prefixSel.value = "";
+  }
+
+  function closeAdminScheduleModal() {
+    wipeSensitiveAdminState();
     document.getElementById("adminUnlockedConsole").style.display = "none";
     document.getElementById("adminPinGateCard").style.display = "block";
     const gateInput = document.getElementById("adminPinGateInput");
@@ -2050,8 +2272,7 @@
   }
 
   function lockAdminSession() {
-    unlockedAdminPin = "";
-    cachedAdminSubscribers = [];
+    wipeSensitiveAdminState();
     document.getElementById("adminUnlockedConsole").style.display = "none";
     document.getElementById("adminPinGateCard").style.display = "block";
     document.getElementById("adminPinGateInput").value = "";
@@ -2142,10 +2363,60 @@
     }
   }
 
+  function formatEpochToDatetimeLocalValue(epochMs) {
+    const ms = Number(epochMs) || 0;
+    if (ms <= 0) return "";
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return "";
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mm = String(d.getMinutes()).padStart(2, "0");
+    return y + "-" + m + "-" + day + "T" + hh + ":" + mm;
+  }
+
+  function computeUpcomingWeekdayAt1330Local(targetDow) {
+    const now = new Date();
+    const res = new Date(now.getTime());
+    const curDow = now.getDay();
+    let diff = (targetDow - curDow + 7) % 7;
+    if (diff === 0 && (now.getHours() > 13 || (now.getHours() === 13 && now.getMinutes() >= 30))) {
+      diff = 7;
+    }
+    res.setDate(now.getDate() + diff);
+    res.setHours(13, 30, 0, 0);
+    return formatEpochToDatetimeLocalValue(res.getTime());
+  }
+
+  function applyExpireQuickHelper(kind) {
+    const expEl = document.getElementById("adminBreezewayExpireInput");
+    if (!expEl) return;
+    if (kind === "today1330") {
+      const d = new Date();
+      d.setHours(13, 30, 0, 0);
+      expEl.value = formatEpochToDatetimeLocalValue(d.getTime());
+    } else if (kind === "wed1330") {
+      expEl.value = computeUpcomingWeekdayAt1330Local(3);
+    } else if (kind === "thurs1330") {
+      expEl.value = computeUpcomingWeekdayAt1330Local(4);
+    }
+  }
+
   function populateAdminEditorFields() {
-    const bw = (latestD1Settings && latestD1Settings.breezewaySchedule) ? latestD1Settings.breezewaySchedule : {};
+    const bw = getActiveNonExpiredBreezeway() || {};
     document.getElementById("adminBreezewayTitleInput").value = bw.heading || "";
     document.getElementById("adminBreezewayTextInput").value = bw.datesText || "";
+    const expEl = document.getElementById("adminBreezewayExpireInput");
+    if (expEl) {
+      if (bw.expiresAtEpochMs && Number(bw.expiresAtEpochMs) > Date.now()) {
+        expEl.value = formatEpochToDatetimeLocalValue(bw.expiresAtEpochMs);
+      } else {
+        expEl.value = "";
+      }
+    }
+    const newEvtChk = document.getElementById("adminStartNewEventChk");
+    if (newEvtChk) newEvtChk.checked = false;
     document.getElementById("brevoSetupTipBox").style.display = "none";
   }
 
@@ -2170,6 +2441,44 @@
       .catch(function() { return null; });
   }
 
+  function getLiveInStockSummaryClient() {
+    const items = liveCatalog
+      .filter(function(i) { return !shouldHideFromMerchShowcase(i) && (parseInt(i.stock, 10) || 0) > 0; })
+      .map(function(i) { return formatPublicItemName(i.name) + " ($" + (Number(i.price) || 0).toFixed(2) + ")"; });
+    if (items.length > 0) return items.join("  |  ");
+    if (cachedInStockSummary) return cachedInStockSummary;
+    return "Official Coins, Patches (2 for $15 Mix & Match!), Lanyards, Stickers & Badge Reels";
+  }
+
+  function updateAdminBroadcastButtonCounts() {
+    const allSubs = cachedAdminSubscribers;
+    const newSubs = allSubs.filter(function(s) { return !s.notifiedForCurrent; });
+    const allPersonal = allSubs.filter(function(s) { return !s.isMil; });
+    const newPersonal = newSubs.filter(function(s) { return !s.isMil; });
+    const newMil = newSubs.filter(function(s) { return Boolean(s.isMil); });
+    const allMil = allSubs.filter(function(s) { return Boolean(s.isMil); });
+
+    const btnOutNew = document.getElementById("btnModeBOutlookNew");
+    if (btnOutNew) btnOutNew.textContent = "Outlook BCC: New / Unnotified Only (" + newSubs.length + ")";
+
+    const btnOutAll = document.getElementById("btnModeBOutlookAll");
+    if (btnOutAll) btnOutAll.textContent = "Outlook BCC: All Subscribers (" + allSubs.length + ")";
+
+    const btnCopyNew = document.getElementById("btnCopyNewBcc");
+    if (btnCopyNew) btnCopyNew.textContent = "Copy New BCC Emails (" + newSubs.length + ")";
+
+    const btnBrevoNew = document.getElementById("btnModeABrevoNew");
+    if (btnBrevoNew) btnBrevoNew.textContent = "Auto-Email New Personal Subscribers (" + newPersonal.length + ")";
+
+    const btnBrevoAll = document.getElementById("btnModeABrevoAll");
+    if (btnBrevoAll) btnBrevoAll.textContent = "Auto-Email All Personal Subscribers (" + allPersonal.length + ")";
+
+    const milBadge = document.getElementById("admMilQueueBadge");
+    if (milBadge) {
+      milBadge.textContent = newMil.length + " .mil queued (" + allMil.length + " total .mil)";
+    }
+  }
+
   function applyAdminStatsPayload(data) {
     if (!data) return;
     const todayVal = Number(data.todayVisits) || 0;
@@ -2179,6 +2488,14 @@
     const subCount = typeof data.subscriberCount === "number" ? data.subscriberCount : subs.length;
 
     cachedAdminSubscribers = subs;
+    cachedActiveEventId = String(data.activeEventId || "");
+    if (data.inStockSummary) {
+      cachedInStockSummary = String(data.inStockSummary);
+    }
+    if (data.activeSchedule && typeof data.activeSchedule === "object") {
+      latestD1Settings.breezewaySchedule = data.activeSchedule;
+      renderBreezewayBanner();
+    }
 
     document.getElementById("statTodayVisits").textContent = todayVal.toLocaleString();
     document.getElementById("statLast7Visits").textContent = last7Val.toLocaleString();
@@ -2186,9 +2503,45 @@
     document.getElementById("statSubCount").textContent = subCount.toLocaleString();
     document.getElementById("statSubLabel").textContent = "Active Subscribers (" + subCount + ")";
 
+    const unnotifiedNum = subs.filter(function(s) { return !s.notifiedForCurrent; }).length;
     const summaryEl = document.getElementById("adminSubSummaryLine");
     if (summaryEl) {
-      summaryEl.textContent = "Active Email Subscribers (" + subCount + ")";
+      summaryEl.textContent = "Active Subscribers (" + subCount + " Total \u2022 " + unnotifiedNum + " New/Unnotified)";
+    }
+
+    const evtBadge = document.getElementById("admActiveEventBadge");
+    if (evtBadge) {
+      if (cachedActiveEventId) {
+        const expMs = data.activeSchedule && Number(data.activeSchedule.expiresAtEpochMs) > 0
+          ? Number(data.activeSchedule.expiresAtEpochMs)
+          : 0;
+        const expLbl = expMs > 0
+          ? (" \u2022 Auto-Expires " + new Date(expMs).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }))
+          : "";
+        evtBadge.style.color = "#065f46";
+        evtBadge.style.background = "#ecfdf5";
+        evtBadge.style.borderColor = "#6ee7b7";
+        evtBadge.textContent = "Active Event: " + cachedActiveEventId + expLbl;
+      } else {
+        evtBadge.style.color = "var(--ink-muted)";
+        evtBadge.style.background = "#f1f5f9";
+        evtBadge.style.borderColor = "#cbd5e1";
+        evtBadge.textContent = "No Active Pop-Up Event";
+      }
+    }
+
+    // Safeguard #6: Shared Dual-Admin Broadcast Log
+    const logTextEl = document.getElementById("admLastBroadcastText");
+    const logStampEl = document.getElementById("admLastBroadcastStamp");
+    if (logTextEl && logStampEl) {
+      if (data.lastBroadcastLog && data.lastBroadcastLog.summary) {
+        const lg = data.lastBroadcastLog;
+        logTextEl.textContent = lg.summary + (lg.mode ? (" [" + lg.mode + "]") : "");
+        logStampEl.textContent = lg.timestamp || "";
+      } else {
+        logTextEl.textContent = "No pop-up broadcast recorded yet.";
+        logStampEl.textContent = "";
+      }
     }
 
     const brevoBadge = document.getElementById("brevoStatusBadge");
@@ -2204,6 +2557,7 @@
       }
     }
 
+    updateAdminBroadcastButtonCounts();
     renderAdminSubscriberList();
   }
 
@@ -2273,17 +2627,173 @@
       const em = String(sub.email || "").trim();
       const nm = String(sub.name || "").trim();
       const dt = sub.createdAt ? String(sub.createdAt).slice(0, 10) : "";
+      const isNotified = Boolean(sub.notifiedForCurrent);
+      const milTag = sub.isMil ? '<span class="mil-tag-pill">.MIL</span>' : "";
+      const statusBtnHtml = isNotified
+        ? '<button type="button" class="sub-status-pill is-notified" data-email="' + escapeHtml(em) + '" data-notified="1" title="Click to mark as New / Unnotified" onclick="toggleSingleSubscriberNotified(this)">&#10003; Notified</button>'
+        : '<button type="button" class="sub-status-pill is-new" data-email="' + escapeHtml(em) + '" data-notified="0" title="Click to mark as Notified for current pop-up" onclick="toggleSingleSubscriberNotified(this)">&#9679; New</button>';
+
       html +=
         '<div class="sub-roster-item">' +
           '<div style="word-break:break-all;">' +
             '<strong style="color:var(--ink-primary);">' + escapeHtml(em) + '</strong>' +
+            milTag +
             (nm ? (' <span style="color:var(--cmd-blue); font-weight:700;">(' + escapeHtml(nm) + ')</span>') : '') +
             (dt ? (' <span style="color:var(--ink-muted); font-size:0.78rem;">&bull; ' + escapeHtml(dt) + '</span>') : '') +
           '</div>' +
-          '<button type="button" class="btn-sub-remove" data-email="' + escapeHtml(em) + '" onclick="removeSubscriberFromAdmin(this)">Remove</button>' +
+          '<div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">' +
+            statusBtnHtml +
+            '<button type="button" class="btn-sub-remove" data-email="' + escapeHtml(em) + '" onclick="removeSubscriberFromAdmin(this)">Remove</button>' +
+          '</div>' +
         '</div>';
     });
     listEl.innerHTML = html;
+  }
+
+  // Safeguard #5: Clickable per-subscriber Notified / New toggle + Reset All + 2-Step Outlook Sent Confirm
+  function toggleSingleSubscriberNotified(btnEl) {
+    if (!btnEl || !unlockedAdminPin) return;
+    const emailVal = String(btnEl.getAttribute("data-email") || "").trim();
+    const currentlyNotified = btnEl.getAttribute("data-notified") === "1";
+    if (!emailVal) return;
+
+    const targetState = !currentlyNotified;
+    btnEl.disabled = true;
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "markSubscribersNotified",
+        adminPin: unlockedAdminPin,
+        emails: [emailVal],
+        notified: targetState,
+        eventId: cachedActiveEventId || ""
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function(d) {
+        applyAdminStatsPayload(d);
+        setAdminGlobalMsg(
+          targetState
+            ? ("\u2713 Marked " + emailVal + " as Notified.")
+            : ("\u21BA Reset " + emailVal + " to New / Unnotified."),
+          false
+        );
+      })
+      .catch(function(err) {
+        btnEl.disabled = false;
+        setAdminGlobalMsg(err.message || "Could not toggle subscriber status.", true);
+      });
+  }
+
+  function resetAllSubscribersToUnnotified() {
+    if (!unlockedAdminPin) return;
+    if (cachedAdminSubscribers.length === 0) {
+      setAdminGlobalMsg("No active subscribers to reset.", true);
+      return;
+    }
+    setAdminGlobalMsg("Resetting all subscribers to New / Unnotified...", false);
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "markSubscribersNotified",
+        adminPin: unlockedAdminPin,
+        resetAll: true
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function(d) {
+        dismissPendingOutlookConfirm();
+        applyAdminStatsPayload(d);
+        setAdminGlobalMsg("\u2713 All " + cachedAdminSubscribers.length + " subscriber(s) reset to New / Unnotified!", false);
+        showToast("\u2713 Roster Reset to Unnotified");
+      })
+      .catch(function(err) {
+        setAdminGlobalMsg(err.message || "Could not reset subscriber statuses.", true);
+      });
+  }
+
+  function showPendingOutlookConfirmBar(emailList) {
+    pendingOutlookConfirmEmails = Array.isArray(emailList) ? emailList.slice() : [];
+    const bar = document.getElementById("outlookSentConfirmBar");
+    const btn = document.getElementById("btnConfirmOutlookSent");
+    const promptEl = document.getElementById("outlookSentConfirmPrompt");
+    if (!bar || !btn || pendingOutlookConfirmEmails.length === 0) {
+      if (bar) bar.style.display = "none";
+      return;
+    }
+    if (promptEl) {
+      promptEl.textContent = "Did you hit Send in Outlook? \u2192";
+    }
+    btn.disabled = false;
+    btn.textContent = "Confirm Sent: Mark " + pendingOutlookConfirmEmails.length + " Notified";
+    bar.style.display = "flex";
+  }
+
+  function dismissPendingOutlookConfirm() {
+    pendingOutlookConfirmEmails = [];
+    const bar = document.getElementById("outlookSentConfirmBar");
+    if (bar) bar.style.display = "none";
+  }
+
+  function confirmPendingOutlookBccSent() {
+    if (!unlockedAdminPin || pendingOutlookConfirmEmails.length === 0) return;
+    const btn = document.getElementById("btnConfirmOutlookSent");
+    const emailsToStamp = pendingOutlookConfirmEmails.slice();
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Marking Notified...";
+    }
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "markSubscribersNotified",
+        adminPin: unlockedAdminPin,
+        emails: emailsToStamp,
+        notified: true,
+        eventId: cachedActiveEventId || ""
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          if (!res.ok || !d || !d.ok) {
+            throw new Error((d && d.error) || ("HTTP " + res.status));
+          }
+          return d;
+        });
+      })
+      .then(function(d) {
+        dismissPendingOutlookConfirm();
+        applyAdminStatsPayload(d);
+        setAdminGlobalMsg("\u2713 Confirmed! Marked " + emailsToStamp.length + " subscriber(s) Notified via Outlook BCC.", false);
+        showToast("\u2713 Marked " + emailsToStamp.length + " Subscriber(s) Notified!");
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Confirm Sent: Mark " + emailsToStamp.length + " Notified";
+        }
+        setAdminGlobalMsg(err.message || "Could not mark subscribers notified.", true);
+      });
   }
 
   function removeSubscriberFromAdmin(btnOrEmail) {
@@ -2321,18 +2831,22 @@
       });
   }
 
+  // Safeguard #1 & #3: Breezeway Schedule Presets + Auto-Expire + Persistent vs New Event ID
   function applyBreezewayQuickPreset(presetType) {
     const titleEl = document.getElementById("adminBreezewayTitleInput");
     const txtEl = document.getElementById("adminBreezewayTextInput");
     if (presetType === "today") {
       titleEl.value = "Breezeway Pop-Up: TODAY!";
       txtEl.value = "Today from 1100 - 1300 in the Main Breezeway! Stop by for coins, patches (2 for $15), lanyards & stickers!";
+      applyExpireQuickHelper("today1330");
     } else if (presetType === "thurs") {
       titleEl.value = "Breezeway Pop-Up: This Thursday!";
       txtEl.value = "This Thursday from 1100 - 1300 in the Main Breezeway! Cash & Zeffy Card / Apple Pay / Google Pay accepted.";
+      applyExpireQuickHelper("thurs1330");
     } else if (presetType === "wed") {
       titleEl.value = "Breezeway Pop-Up: This Wednesday!";
       txtEl.value = "This Wednesday from 1100 - 1300 in the Main Breezeway! Stop by to grab official USTRANSCOM Booster Club merch.";
+      applyExpireQuickHelper("wed1330");
     }
     refreshAdminShareBlurbs();
   }
@@ -2340,30 +2854,53 @@
   function clearBreezewayDatesField() {
     document.getElementById("adminBreezewayTitleInput").value = "";
     document.getElementById("adminBreezewayTextInput").value = "";
+    const expEl = document.getElementById("adminBreezewayExpireInput");
+    if (expEl) expEl.value = "";
+    const newEvtChk = document.getElementById("adminStartNewEventChk");
+    if (newEvtChk) newEvtChk.checked = false;
     refreshAdminShareBlurbs();
   }
 
   function buildCurrentSchedulePayload() {
     const heading = document.getElementById("adminBreezewayTitleInput").value.trim();
     const datesText = document.getElementById("adminBreezewayTextInput").value.trim();
+    const expEl = document.getElementById("adminBreezewayExpireInput");
+    const expRaw = expEl ? String(expEl.value || "").trim() : "";
+    let expiresAtEpochMs = 0;
+    let expiresAtIso = "";
+    if (datesText && expRaw) {
+      const parsedDate = new Date(expRaw);
+      if (!isNaN(parsedDate.getTime())) {
+        expiresAtEpochMs = parsedDate.getTime();
+        expiresAtIso = parsedDate.toISOString();
+      }
+    }
     const stamp = new Date().toLocaleDateString([], { month: "short", day: "numeric" });
     return {
       heading: heading,
       datesText: datesText,
-      updatedAt: stamp
+      updatedAt: stamp,
+      eventId: cachedActiveEventId || "",
+      expiresAtEpochMs: expiresAtEpochMs,
+      expiresAtIso: expiresAtIso
     };
   }
 
-  function saveScheduleToD1Request(pin, scheduleObj) {
+  function isStartNewEventRequested(explicitFlag) {
+    if (explicitFlag === true) return true;
+    const chk = document.getElementById("adminStartNewEventChk");
+    return Boolean(chk && chk.checked);
+  }
+
+  function saveScheduleToD1Request(pin, scheduleObj, startNewEventFlag) {
     return fetch(D1_API_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        action: "saveSettings",
+        action: "saveBreezewaySchedule",
         adminPin: pin,
-        settings: {
-          breezewaySchedule: scheduleObj
-        }
+        schedule: scheduleObj,
+        startNewEvent: Boolean(startNewEventFlag)
       })
     }).then(function(res) {
       return res.json().then(function(d) {
@@ -2377,124 +2914,217 @@
 
   function clearAndSaveDefaultBanner() {
     clearBreezewayDatesField();
-    saveBreezewayDatesToD1();
+    saveBreezewayDatesToD1(false);
   }
 
-  function saveBreezewayDatesToD1() {
+  function saveBreezewayDatesToD1(forceNewEventBtn) {
     if (!unlockedAdminPin) return;
     const btn = document.getElementById("adminSaveBtn");
-    setAdminGlobalMsg("", false);
-    btn.disabled = true;
-    btn.textContent = "Saving...";
-
+    const newEvtBtn = document.getElementById("adminSaveNewEvtBtn");
+    const startNew = isStartNewEventRequested(forceNewEventBtn);
     const scheduleObj = buildCurrentSchedulePayload();
 
-    saveScheduleToD1Request(unlockedAdminPin, scheduleObj)
-      .then(function(d) {
-        btn.disabled = false;
-        btn.textContent = "\u2713 Save Live to Page";
-        latestD1Settings.breezewaySchedule = scheduleObj;
-        if (d.lastUpdated) lastKnownUpdated = String(d.lastUpdated);
-        renderBreezewayBanner();
-        refreshAdminShareBlurbs();
-        setAdminGlobalMsg(scheduleObj.datesText ? "\u2713 Breezeway Pop-Up Dates saved live!" : "\u2713 Banner reset to default walk-up message!", false);
-        showToast("\u2713 Breezeway Banner Updated Live!");
-      })
-      .catch(function(err) {
-        btn.disabled = false;
-        btn.textContent = "\u2713 Save Live to Page";
-        setAdminGlobalMsg(err.message || "Could not save schedule.", true);
-      });
-  }
-
-  // MODE B: Outlook BCC Draft + Copy BCC
-  function copyAdminBccEmailsOnly() {
-    const emails = cachedAdminSubscribers.map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
-    if (emails.length === 0) {
-      setAdminGlobalMsg("No active subscribers to copy yet.", true);
-      return;
-    }
-    const bccList = emails.join("; ");
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-      navigator.clipboard.writeText(bccList).then(function() {
-        setAdminGlobalMsg("\u2713 Copied " + emails.length + " subscriber email(s) to clipboard for BCC!", false);
-        showToast("\u2713 Copied " + emails.length + " BCC Emails!");
-      }).catch(function() {
-        setAdminGlobalMsg("Subscribers (" + emails.length + "): " + bccList, false);
-      });
-    } else {
-      setAdminGlobalMsg("Subscribers (" + emails.length + "): " + bccList, false);
-    }
-  }
-
-  function saveAndOpenOutlookBccDraft() {
-    if (!unlockedAdminPin) return;
-    const scheduleObj = buildCurrentSchedulePayload();
-    const btn = document.getElementById("btnModeBOutlook");
-
-    if (!scheduleObj.datesText) {
-      switchAdminTab("schedule");
-      setAdminGlobalMsg("Enter upcoming Breezeway Dates & Hours on the Breezeway Dates tab first.", true);
+    if (scheduleObj.datesText && scheduleObj.expiresAtEpochMs > 0 && scheduleObj.expiresAtEpochMs <= Date.now()) {
+      setAdminGlobalMsg("Auto-Expire time is in the past! Pick a future end time (e.g., 13:30) or click No Auto-Expire.", true);
       return;
     }
 
     setAdminGlobalMsg("", false);
     if (btn) {
       btn.disabled = true;
-      btn.textContent = "Saving & Preparing...";
+      btn.textContent = "Saving...";
     }
+    if (newEvtBtn) newEvtBtn.disabled = true;
 
-    saveScheduleToD1Request(unlockedAdminPin, scheduleObj)
-      .then(function(saveRes) {
+    saveScheduleToD1Request(unlockedAdminPin, scheduleObj, startNew)
+      .then(function(d) {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "Save & Open Outlook BCC Draft";
+          btn.textContent = "\u2713 Save Live to Page";
         }
-        latestD1Settings.breezewaySchedule = scheduleObj;
-        if (saveRes && saveRes.lastUpdated) lastKnownUpdated = String(saveRes.lastUpdated);
+        if (newEvtBtn) newEvtBtn.disabled = false;
+
+        const chk = document.getElementById("adminStartNewEventChk");
+        if (chk) chk.checked = false;
+
+        const savedSched = (d && d.schedule) ? d.schedule : scheduleObj;
+        latestD1Settings.breezewaySchedule = savedSched;
+        if (d && d.lastUpdated) lastKnownUpdated = String(d.lastUpdated);
+
+        applyAdminStatsPayload(d);
         renderBreezewayBanner();
         refreshAdminShareBlurbs();
 
-        const emails = cachedAdminSubscribers.map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
-        if (emails.length > 0 && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-          navigator.clipboard.writeText(emails.join("; ")).catch(function() {});
+        if (!savedSched.datesText) {
+          dismissPendingOutlookConfirm();
+          setAdminGlobalMsg("\u2713 Banner cleared and reverted to standard walk-up message!", false);
+          showToast("\u2713 Live Banner Cleared");
+        } else if (startNew) {
+          dismissPendingOutlookConfirm();
+          setAdminGlobalMsg("\u2713 New Pop-Up Event saved live! All subscribers are ready as New/Unnotified for this event.", false);
+          showToast("\u2713 New Pop-Up Event Live!");
+        } else {
+          setAdminGlobalMsg("\u2713 Breezeway Pop-Up Dates updated live (kept current Pop-Up Event ID)!", false);
+          showToast("\u2713 Breezeway Banner Updated Live!");
+        }
+      })
+      .catch(function(err) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "\u2713 Save Live to Page";
+        }
+        if (newEvtBtn) newEvtBtn.disabled = false;
+        setAdminGlobalMsg(err.message || "Could not save schedule.", true);
+      });
+  }
+
+  function getSelectedNoticePrefix() {
+    const sel = document.getElementById("admNoticePrefixSelect");
+    return sel ? String(sel.value || "").trim() : "";
+  }
+
+  // Safeguard #4, #5 & #8: Upgraded Mode B Outlook BCC Drafts (New Only vs All + To: Pre-fill + Live Stock + 2-Step Confirm)
+  function copyAdminBccEmailsOnly(onlyUnnotified) {
+    const pool = onlyUnnotified
+      ? cachedAdminSubscribers.filter(function(s) { return !s.notifiedForCurrent; })
+      : cachedAdminSubscribers;
+    const emails = pool.map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
+
+    if (emails.length === 0) {
+      setAdminGlobalMsg(
+        onlyUnnotified
+          ? "0 New / Unnotified subscribers right now! (Use Copy All BCC if re-messaging everyone.)"
+          : "No active subscribers to copy yet.",
+        true
+      );
+      return;
+    }
+
+    const bccList = emails.join("; ");
+    const labelTxt = onlyUnnotified ? "New / Unnotified" : "All";
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(bccList).then(function() {
+        setAdminGlobalMsg("\u2713 Copied " + emails.length + " " + labelTxt + " BCC email(s) (semicolon-separated) to clipboard!", false);
+        showToast("\u2713 Copied " + emails.length + " BCC Email(s)!");
+      }).catch(function() {
+        setAdminGlobalMsg(labelTxt + " BCC (" + emails.length + "): " + bccList, false);
+      });
+    } else {
+      setAdminGlobalMsg(labelTxt + " BCC (" + emails.length + "): " + bccList, false);
+    }
+  }
+
+  function saveAndOpenOutlookBccDraft(onlyUnnotified) {
+    if (!unlockedAdminPin) return;
+    const scheduleObj = buildCurrentSchedulePayload();
+    const startNew = isStartNewEventRequested(false);
+    const noticePrefix = getSelectedNoticePrefix();
+
+    if (!scheduleObj.datesText) {
+      switchAdminTab("schedule");
+      setAdminGlobalMsg("Enter upcoming Breezeway Dates & Hours on the Breezeway Dates tab first.", true);
+      return;
+    }
+    if (scheduleObj.expiresAtEpochMs > 0 && scheduleObj.expiresAtEpochMs <= Date.now()) {
+      switchAdminTab("schedule");
+      setAdminGlobalMsg("Auto-Expire time on Breezeway Dates tab is in the past! Update or clear it first.", true);
+      return;
+    }
+
+    const btnNew = document.getElementById("btnModeBOutlookNew");
+    const btnAll = document.getElementById("btnModeBOutlookAll");
+    setAdminGlobalMsg("", false);
+    if (btnNew) btnNew.disabled = true;
+    if (btnAll) btnAll.disabled = true;
+
+    saveScheduleToD1Request(unlockedAdminPin, scheduleObj, startNew)
+      .then(function(saveRes) {
+        if (btnNew) btnNew.disabled = false;
+        if (btnAll) btnAll.disabled = false;
+
+        const chk = document.getElementById("adminStartNewEventChk");
+        if (chk) chk.checked = false;
+
+        const savedSched = (saveRes && saveRes.schedule) ? saveRes.schedule : scheduleObj;
+        latestD1Settings.breezewaySchedule = savedSched;
+        if (saveRes && saveRes.lastUpdated) lastKnownUpdated = String(saveRes.lastUpdated);
+
+        applyAdminStatsPayload(saveRes);
+        renderBreezewayBanner();
+        refreshAdminShareBlurbs();
+
+        const targetSubs = onlyUnnotified
+          ? cachedAdminSubscribers.filter(function(s) { return !s.notifiedForCurrent; })
+          : cachedAdminSubscribers;
+        const emails = targetSubs.map(function(s) { return String(s.email || "").trim(); }).filter(Boolean);
+
+        if (emails.length === 0) {
+          setAdminGlobalMsg(
+            onlyUnnotified
+              ? "Dates saved! All subscribers are already marked Notified for this pop-up. Use 'Outlook BCC: All Subscribers' to send an [UPDATED] or [CANCELED] notice."
+              : "Dates saved, but there are 0 active subscribers on the roster yet.",
+            true
+          );
+          return;
         }
 
-        const subjectTitle = scheduleObj.heading || "USTRANSCOM Booster Club - Upcoming Breezeway Pop-Up!";
+        const semicolonClipboard = emails.join("; ");
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(semicolonClipboard).catch(function() {});
+        }
+
+        const liveStockLine = (saveRes && saveRes.inStockSummary) ? String(saveRes.inStockSummary) : getLiveInStockSummaryClient();
+        const cleanHeading = savedSched.heading || "Upcoming Breezeway Pop-Up!";
+        const subjectTitle = (noticePrefix ? (noticePrefix + " ") : "") + "USTRANSCOM Booster Club Pop-Up: " + cleanHeading;
+
+        const introLine = noticePrefix === "[CANCELED]"
+          ? "SCHEDULE NOTICE - Please note the following update regarding our Breezeway pop-up table:"
+          : (noticePrefix === "[UPDATED]"
+              ? "UPDATED POP-UP DETAILS - Please see our updated Booster Club Breezeway pop-up schedule below:"
+              : "The USTRANSCOM Booster Club will be set up in the Breezeway!");
+
         const emailBody = [
           "Teammates,",
           "",
-          "The USTRANSCOM Booster Club will be set up in the Breezeway!",
+          introLine,
           "",
           "WHEN & WHERE:",
-          scheduleObj.datesText,
+          savedSched.datesText,
           "",
-          "WALK-UP DESK PICKUP:",
+          "CURRENTLY IN STOCK:",
+          liveStockLine,
+          "(Mix & Match Patch Deal: 2+ Patches for $7.50 each / $15 per pair!)",
+          "",
+          "EVERYDAY DESK PICKUP:",
           "Building 1900E, Room 290 (MSgt Jacob Dunn - In the back with the courier flags)",
+          "Cash & Zeffy Card / Apple Pay / Google Pay accepted!",
           "",
           "BROWSE LIVE MERCHANDISE STOCK & PHOTOS:",
           PUBLIC_SHOP_URL,
-          "",
-          "(Coins, OCP & Color Patches - 2 for $15 Mix & Match, Lanyards, Stickers & Badge Reels! Cash & Zeffy Card / Apple Pay / Google Pay accepted.)",
           "",
           "---",
           "To unsubscribe from Breezeway Pop-Up alerts at any time, visit " + PUBLIC_SHOP_URL + " and click Unsubscribe in the Pop-Up Email Alerts box."
         ].join("\r\n");
 
         const bccParam = emails.join(";");
-        let mailtoHref = "mailto:?bcc=" + encodeURIComponent(bccParam) +
+        let mailtoHref = "mailto:" + OUTLOOK_DEFAULT_TO_EMAIL +
+          "?bcc=" + encodeURIComponent(bccParam) +
           "&subject=" + encodeURIComponent(subjectTitle) +
           "&body=" + encodeURIComponent(emailBody);
 
         if (mailtoHref.length > 1950) {
-          mailtoHref = "mailto:?subject=" + encodeURIComponent(subjectTitle) +
+          mailtoHref = "mailto:" + OUTLOOK_DEFAULT_TO_EMAIL +
+            "?subject=" + encodeURIComponent(subjectTitle) +
             "&body=" + encodeURIComponent(emailBody);
-          setAdminGlobalMsg("\u2713 Saved live! Large roster (" + emails.length + " emails) copied to clipboard\u2014paste into BCC in Outlook!", false);
+          setAdminGlobalMsg("\u2713 Saved live! Large BCC list (" + emails.length + " emails) copied to clipboard\u2014paste into BCC in Outlook, then click Confirm Sent below!", false);
         } else {
-          setAdminGlobalMsg("\u2713 Saved live & opened Outlook BCC draft (" + emails.length + " subscriber(s); BCC also copied to clipboard)!", false);
+          setAdminGlobalMsg("\u2713 Opened Outlook draft (" + emails.length + " in BCC; also copied to clipboard). After hitting Send in Outlook, click Confirm Sent below!", false);
         }
 
-        showToast("\u2713 Saved Live & Opening Outlook Draft!");
+        // Safeguard #5: Show 2-step confirmation bar instead of prematurely stamping Notified
+        showPendingOutlookConfirmBar(emails);
+        showToast("\u2713 Opening Outlook Draft (" + emails.length + " BCC)!");
+
         const mailLink = document.createElement("a");
         mailLink.href = mailtoHref;
         mailLink.style.display = "none";
@@ -2505,33 +3135,38 @@
         }, 300);
       })
       .catch(function(err) {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Save & Open Outlook BCC Draft";
-        }
-        setAdminGlobalMsg(err.message || "Could not save or open draft.", true);
+        if (btnNew) btnNew.disabled = false;
+        if (btnAll) btnAll.disabled = false;
+        updateAdminBroadcastButtonCounts();
+        setAdminGlobalMsg(err.message || "Could not save or open Outlook draft.", true);
       });
   }
 
-  // MODE A: 1-Click Cloud Brevo Blast
-  function saveAndBroadcastViaBrevo() {
+  // Option 1 Smart Hybrid Mode A: Brevo Cloud Auto-Send (New Personal Only vs All Personal)
+  function saveAndBroadcastViaBrevo(onlyUnnotified) {
     if (!unlockedAdminPin) return;
     const scheduleObj = buildCurrentSchedulePayload();
-    const btn = document.getElementById("btnModeABrevo");
+    const startNew = isStartNewEventRequested(false);
+    const noticePrefix = getSelectedNoticePrefix();
     const tipBox = document.getElementById("brevoSetupTipBox");
+    const btnNew = document.getElementById("btnModeABrevoNew");
+    const btnAll = document.getElementById("btnModeABrevoAll");
 
     if (!scheduleObj.datesText) {
       switchAdminTab("schedule");
       setAdminGlobalMsg("Enter upcoming Breezeway Dates & Hours on the Breezeway Dates tab first.", true);
       return;
     }
+    if (scheduleObj.expiresAtEpochMs > 0 && scheduleObj.expiresAtEpochMs <= Date.now()) {
+      switchAdminTab("schedule");
+      setAdminGlobalMsg("Auto-Expire time on Breezeway Dates tab is in the past! Update or clear it first.", true);
+      return;
+    }
 
     if (tipBox) tipBox.style.display = "none";
     setAdminGlobalMsg("", false);
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Saving & Sending...";
-    }
+    if (btnNew) btnNew.disabled = true;
+    if (btnAll) btnAll.disabled = true;
 
     fetch(D1_API_URL, {
       method: "POST",
@@ -2542,65 +3177,162 @@
         heading: scheduleObj.heading,
         datesText: scheduleObj.datesText,
         updatedAt: scheduleObj.updatedAt,
+        expiresAtEpochMs: scheduleObj.expiresAtEpochMs,
+        expiresAtIso: scheduleObj.expiresAtIso,
+        onlyUnnotified: Boolean(onlyUnnotified),
+        noticePrefix: noticePrefix,
+        startNewEvent: Boolean(startNew),
         shopUrl: PUBLIC_SHOP_URL
       })
     })
       .then(function(res) {
         return res.json().then(function(d) {
-          if (!res.ok || !d || !d.ok) {
-            throw new Error((d && d.error) || ("HTTP " + res.status));
-          }
-          return d;
+          return { httpOk: res.ok, payload: d };
         });
       })
-      .then(function(d) {
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = "Save & Auto-Email Subscribers";
-        }
-        latestD1Settings.breezewaySchedule = scheduleObj;
+      .then(function(resWrap) {
+        if (btnNew) btnNew.disabled = false;
+        if (btnAll) btnAll.disabled = false;
+
+        const chk = document.getElementById("adminStartNewEventChk");
+        if (chk) chk.checked = false;
+
+        const d = resWrap.payload || {};
         if (d.lastUpdated) lastKnownUpdated = String(d.lastUpdated);
-        renderBreezewayBanner();
-        refreshAdminShareBlurbs();
 
         if (d.needsBrevoSetup) {
+          latestD1Settings.breezewaySchedule = scheduleObj;
+          renderBreezewayBanner();
+          refreshAdminShareBlurbs();
           if (tipBox) tipBox.style.display = "block";
-          setAdminGlobalMsg("\u2713 Dates saved live! Brevo cloud secrets aren't set yet\u2014see tip below or use Mode B (Outlook BCC).", false);
-          showToast("\u2713 Dates Saved Live! (See Brevo Tip)");
+          updateAdminBroadcastButtonCounts();
+          setAdminGlobalMsg("\u2713 Dates saved live! Brevo cloud secrets aren't configured yet\u2014use Mode B (Outlook BCC) above!", false);
+          showToast("\u2713 Dates Saved Live! (Use Mode B)");
+          refreshAdminStatsOnly();
           return;
         }
 
-        const sentNum = typeof d.sentCount === "number" ? d.sentCount : (typeof d.emailedCount === "number" ? d.emailedCount : cachedAdminSubscribers.length);
-        setAdminGlobalMsg("\u2713 Saved live & auto-emailed " + sentNum + " subscriber(s) via Brevo!", false);
-        showToast("\u2713 Saved & Emailed " + sentNum + " Subscriber(s)!");
-        refreshAdminStatsOnly();
+        if (!resWrap.httpOk || !d.ok) {
+          updateAdminBroadcastButtonCounts();
+          throw new Error(d.error || "Brevo broadcast failed.");
+        }
+
+        applyAdminStatsPayload(d);
+        renderBreezewayBanner();
+        refreshAdminShareBlurbs();
+
+        const sentNum = typeof d.sentCount === "number" ? d.sentCount : 0;
+        const milQueued = typeof d.unnotifiedMilCount === "number"
+          ? d.unnotifiedMilCount
+          : (typeof d.milSkippedForOutlookCount === "number" ? d.milSkippedForOutlookCount : 0);
+
+        const milNote = milQueued > 0
+          ? (" (" + milQueued + " .mil subscriber(s) remain queued for Mode B Outlook BCC above!)")
+          : " (0 .mil remaining in queue.)";
+
+        setAdminGlobalMsg("\u2713 Saved live & Brevo auto-emailed " + sentNum + " personal subscriber(s)!" + milNote, false);
+        showToast("\u2713 Brevo Sent: " + sentNum + " Personal" + (milQueued > 0 ? (" \u2022 " + milQueued + " .mil Queued") : ""));
+      })
+      .catch(function(err) {
+        if (btnNew) btnNew.disabled = false;
+        if (btnAll) btnAll.disabled = false;
+        updateAdminBroadcastButtonCounts();
+        setAdminGlobalMsg(err.message || "Broadcast failed.", true);
+      });
+  }
+
+  // Single-Address Admin Test Email Box (sendTestPopUpEmail)
+  function checkAdminTestEmailMilWarning() {
+    const inp = document.getElementById("admTestEmailInput");
+    const warnEl = document.getElementById("admTestEmailMilWarn");
+    if (!inp || !warnEl) return;
+    const val = String(inp.value || "").trim().toLowerCase();
+    warnEl.style.display = /\.mil$/i.test(val) ? "block" : "none";
+  }
+
+  function sendSingleAdminTestEmail() {
+    if (!unlockedAdminPin) return;
+    const inp = document.getElementById("admTestEmailInput");
+    const btn = document.getElementById("btnSendTestEmail");
+    const tipBox = document.getElementById("brevoSetupTipBox");
+    const testEmail = inp ? String(inp.value || "").trim().toLowerCase() : "";
+
+    if (!isValidEmailAddress(testEmail)) {
+      setAdminGlobalMsg("Enter a valid personal email address to receive the [TEST] preview.", true);
+      return;
+    }
+
+    checkAdminTestEmailMilWarning();
+    const headingVal = document.getElementById("adminBreezewayTitleInput").value.trim() || "Upcoming Breezeway Pop-Up!";
+    const datesVal = document.getElementById("adminBreezewayTextInput").value.trim() ||
+      ((getActiveNonExpiredBreezeway() && getActiveNonExpiredBreezeway().datesText) || "Thursday from 1100 - 1300 in the Main Breezeway! (TEST PREVIEW)");
+
+    setAdminGlobalMsg("", false);
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Sending [TEST]...";
+    }
+
+    fetch(D1_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "sendTestPopUpEmail",
+        adminPin: unlockedAdminPin,
+        testEmail: testEmail,
+        heading: headingVal,
+        datesText: datesVal,
+        shopUrl: PUBLIC_SHOP_URL
+      })
+    })
+      .then(function(res) {
+        return res.json().then(function(d) {
+          return { httpOk: res.ok, payload: d };
+        });
+      })
+      .then(function(resWrap) {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Send [TEST] Preview";
+        }
+        const d = resWrap.payload || {};
+        if (d.needsBrevoSetup) {
+          if (tipBox) tipBox.style.display = "block";
+          setAdminGlobalMsg(d.error || "Brevo secrets are not configured in Cloudflare yet.", true);
+          return;
+        }
+        if (!resWrap.httpOk || !d.ok) {
+          throw new Error(d.error || "Could not send test email.");
+        }
+        const milWarnSuffix = d.isMilWarning
+          ? " (Note: .mil gateways often drop external Brevo relays; test with a personal Gmail/Yahoo/iCloud inbox if it doesn't arrive.)"
+          : " (Live banner & subscriber roster were untouched!)";
+        setAdminGlobalMsg("\u2713 Sent [TEST] preview email to " + testEmail + "!" + milWarnSuffix, false);
+        showToast("\u2713 [TEST] Email Sent to " + testEmail);
       })
       .catch(function(err) {
         if (btn) {
           btn.disabled = false;
-          btn.textContent = "Save & Auto-Email Subscribers";
+          btn.textContent = "Send [TEST] Preview";
         }
-        setAdminGlobalMsg(err.message || "Broadcast failed.", true);
+        setAdminGlobalMsg(err.message || "Test email failed.", true);
       });
   }
 
   // ADMIN TOOLKIT HELPERS (TEAMS ANNOUNCEMENT BLURB + CSV EXPORTS)
   function buildAnnouncementText() {
     const bwInput = (document.getElementById("adminBreezewayTextInput").value || "").trim();
-    const savedBw = (latestD1Settings && latestD1Settings.breezewaySchedule && latestD1Settings.breezewaySchedule.datesText)
-      ? String(latestD1Settings.breezewaySchedule.datesText).trim()
-      : "";
+    const activeBw = getActiveNonExpiredBreezeway();
+    const savedBw = activeBw && activeBw.datesText ? String(activeBw.datesText).trim() : "";
     const activePopText = bwInput || savedBw;
 
-    const inStockNames = liveCatalog
-      .filter(function(i) { return !shouldHideFromMerchShowcase(i) && (parseInt(i.stock, 10) || 0) > 0; })
-      .map(function(i) { return formatPublicItemName(i.name) + " ($" + (Number(i.price) || 0).toFixed(2) + ")"; });
+    const inStockSummary = getLiveInStockSummaryClient();
 
     const lines = [
       "USTRANSCOM BOOSTER CLUB MERCHANDISE",
       activePopText ? ("Breezeway Pop-Up: " + activePopText) : "Walk-Up Desk Pickup: Bldg 1900E, Rm 290 (MSgt Jacob Dunn - In the back with the courier flags)",
       "",
-      "Available Now: " + (inStockNames.length > 0 ? inStockNames.join(" | ") : "Check live stock link below"),
+      "Available Now: " + inStockSummary,
       "Mix & Match Patch Deal: 2+ Patches for $7.50 each ($15 / pair)!",
       "Payment: Cash or Zeffy (Card / Apple Pay / Google Pay)",
       "",
@@ -2645,12 +3377,15 @@
       setAdminGlobalMsg("No subscribers to export yet.", true);
       return;
     }
-    const rows = ["Email,Name,SubscribedDate"];
+    const rows = ["Email,Name,Type,CurrentEventStatus,SubscribedDate,LastNotifiedAt"];
     cachedAdminSubscribers.forEach(function(s) {
       const em = '"' + String(s.email || "").replace(/"/g, '""') + '"';
       const nm = '"' + String(s.name || "").replace(/"/g, '""') + '"';
+      const tp = s.isMil ? '".mil"' : '"Personal"';
+      const st = s.notifiedForCurrent ? '"Notified"' : '"New/Unnotified"';
       const dt = '"' + String(s.createdAt || "").replace(/"/g, '""') + '"';
-      rows.push(em + "," + nm + "," + dt);
+      const ln = '"' + String(s.lastNotifiedAt || "").replace(/"/g, '""') + '"';
+      rows.push([em, nm, tp, st, dt, ln].join(","));
     });
     triggerCsvDownload("booster_popup_subscribers_" + getLocalDayKey() + ".csv", rows.join("\r\n"));
     showToast("\u2713 Subscribers CSV Downloaded");
@@ -2683,6 +3418,7 @@
   recordSilentPublicVisitOnce();
 
   setInterval(function() {
+    renderBreezewayBanner();
     if (document.visibilityState === "visible") {
       fetchLiveShowcaseData(true);
     }
